@@ -595,7 +595,9 @@ html[data-slider=c] .rg{row-gap:14px}html[data-slider=c] .rg-s{margin-top:-8px}
 .tb .q input:focus + .q-go{background:var(--or)}
 /* sort: not a criterion. It sits on the results line as text, with no field around it */
 /* view switch: two joined squares; the lit one is the view in use */
-.vw{display:inline-flex;margin-left:auto;border-radius:var(--r);border:1px solid rgb(236 238 241/.2)}
+.vw-l{order:2;margin-left:28px;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+html:not(.js) .vw-l{display:none}
+.vw{display:inline-flex;order:3;margin-left:0;border-radius:var(--r);border:1px solid rgb(236 238 241/.2)}
 .vw button{display:grid;place-items:center;width:44px;height:42px;padding:0;border:0;background:none;color:var(--ink3);cursor:pointer;transition:color .2s,background-color .2s}
 .vw button + button{border-left:1px solid rgb(236 238 241/.2)}
 .vw button svg{width:17px;height:17px;stroke-width:1.5}
@@ -603,7 +605,7 @@ html[data-slider=c] .rg{row-gap:14px}html[data-slider=c] .rg-s{margin-top:-8px}
 .vw button[aria-pressed=true]{color:#0a0d12;background:var(--ink)}
 .vw button:focus{outline:none}.vw button:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 html:not(.js) .vw{display:none}
-.srt{display:inline-flex;align-items:center;gap:16px;margin-left:8px;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.srt{display:inline-flex;align-items:center;gap:16px;order:1;margin-left:auto;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
 .srt select{height:44px;padding:0 38px 0 14px;border:1px solid transparent;border-radius:var(--r);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5l3 3 3-3' fill='none' stroke='%23ff4500' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center/10px;color:var(--ink);font:inherit;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;appearance:none;-webkit-appearance:none;transition:color .2s}
 .srt select:hover{color:#fff}
 .srt select option{background:#10141b;color:var(--ink);text-transform:none;letter-spacing:0}
@@ -866,6 +868,7 @@ html:not(.js) .g-stage .st-nav,html:not(.js) .g-full,html:not(.js) .g-thumbs{dis
   .ask .of{grid-template-columns:1fr;gap:40px}.ask .of-l{padding:0}.ask .of-f{justify-self:stretch;max-width:none}
 }
 @media (max-width:860px){
+  .vw-l{display:none}.vw{margin-left:20px}
   .p-top{padding-top:44px}.p-top .hd{margin-bottom:32px}.p-top .hd .r{justify-items:start}
   .srp{padding-bottom:88px}.pgn{margin-top:44px}
   .panels.two{grid-template-columns:1fr}.panels.two .pan{padding-left:var(--pad);padding-right:var(--pad)}
@@ -881,7 +884,7 @@ html:not(.js) .g-stage .st-nav,html:not(.js) .g-full,html:not(.js) .g-thumbs{dis
 }
 @media (max-width:640px){
   html.js .tb{gap:12px}.more-s .cards{grid-template-columns:1fr}.tb .q input{height:56px;font-size:16px;padding-left:18px}.q-go{width:40px;height:40px}
-  .st{margin:28px 0 32px}.srt{width:100%;margin:0;justify-content:space-between;order:9}.vw{order:8}
+  .st{margin:28px 0 32px}
   html.js .tb-x{display:flex}html.js .tb-c:not(.open){display:none}html.js .tb-c{margin-top:8px}
   .gal-g{grid-template-columns:repeat(2,minmax(0,1fr))}.v-gal{padding-bottom:88px}.dis summary{padding:0 16px}.dis .eq{padding:0 4px}.dis summary h2{font-size:22px}
   .panels.two .pan::after{background:linear-gradient(180deg,rgb(7 9 12/.9) 0,rgb(7 9 12/.74) 48%,rgb(7 9 12/.2) 78%,rgb(11 15 19/.5) 100%)}
@@ -894,3 +897,13 @@ html:not(.js) .g-stage .st-nav,html:not(.js) .g-full,html:not(.js) .g-thumbs{dis
   .v-sum .lot-p{font-size:40px}
 }
 @media (prefers-reduced-motion:reduce){.g-track{scroll-behavior:auto}}
+
+/* phone and small tablet: the count on its own line; under it the sort field and the view switch share one line, without their captions */
+@media (max-width:760px){
+  .st #stat{flex-basis:100%;margin-right:0}
+  .srt{order:9;flex:0 0 calc(100% - 100px);width:calc(100% - 100px);min-width:0;margin:0;gap:0}
+  .srt span{display:none}
+  .srt select{flex:1 1 auto;width:100%;min-width:0;border-color:rgb(236 238 241/.2);letter-spacing:.08em}
+  .vw{order:10;flex:none;margin-left:-6px}
+  .st{column-gap:16px}
+}
