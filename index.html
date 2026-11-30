@@ -502,6 +502,7 @@ h2.kick{font-weight:400}
 
 @media (max-width:860px){.offer .of{grid-template-columns:1fr;gap:40px}.offer .of-l{padding:0}.offer .of-tel{margin-top:28px}.offer .of-f{justify-self:stretch;max-width:none}}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
 </head>
 <body>
 <script>var gcmFont=new URLSearchParams(location.search).get("font");if(gcmFont)document.documentElement.setAttribute("data-font",gcmFont);</script>
@@ -515,7 +516,7 @@ h2.kick{font-weight:400}
   <div class="bar">
     <a class="logo" href="#" aria-label="Gold Coast Motors, home"><img src="assets/brand/logo-h-light.svg" alt="" width="263" height="47"></a>
     <nav aria-label="Main">
-      <ul><li class="has-dd"><a href="#" aria-haspopup="true">Inventory<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></a><ul class="dd" aria-label="Inventory"><li><a href="#">Current Inventory</a></li><li><a href="#">Sold Inventory</a></li><li><a href="#sell">Sell Your Car</a></li></ul></li><li><a href="#">Financing</a></li><li><a href="#sell">Sell Your Car</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+      <ul><li class="has-dd"><a href="inventory.html" aria-haspopup="true">Inventory<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></a><ul class="dd" aria-label="Inventory"><li><a href="inventory.html">Current Inventory</a></li><li><a href="#">Sold Inventory</a></li><li><a href="#sell">Sell Your Car</a></li></ul></li><li><a href="#">Financing</a></li><li><a href="#sell">Sell Your Car</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
       <a class="pill" href="tel:+16303059900" aria-label="Call 630-305-9900"><span style="display:inline-grid;color:var(--or)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 2.5h2.4l1.2 3-1.6 1a8 8 0 0 0 4.3 4.3l1-1.6 3 1.2v2.4a1.2 1.2 0 0 1-1.3 1.2A11.5 11.5 0 0 1 2 3.8a1.2 1.2 0 0 1 1.2-1.3z"/></svg></span><span class="n">630-305-9900</span></a>
     </nav>
   </div>
@@ -540,83 +541,83 @@ h2.kick{font-weight:400}
 </section>
 
 <section class="inv" id="inventory" aria-labelledby="inv-t"><div class="in">
-  <div class="hd"><div><p class="kick">Featured inventory</p><h2 class="t-light" id="inv-t">Our trending inventory</h2></div><div class="r"><div class="r-a"><a class="bx" href="#"><span>View all inventory</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><button class="cn cn-p" type="button" aria-label="Previous cars" aria-controls="inv-track" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button><button class="cn cn-n" type="button" aria-label="Next cars" aria-controls="inv-track"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></div></div></div>
-  <ul class="cards" id="inv-track" aria-label="Featured inventory">
+  <div class="hd"><div><p class="kick">Featured inventory</p><h2 class="t-light" id="inv-t">Our trending inventory</h2></div><div class="r"><div class="r-a"><a class="bx" href="inventory.html"><span>View all inventory</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><button class="cn cn-p" type="button" aria-label="Previous cars" aria-controls="inv-track" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button><button class="cn cn-n" type="button" aria-label="Next cars" aria-controls="inv-track"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></div></div></div>
+  <ul class="cards" id="inv-track" data-lenis-prevent-horizontal aria-label="Featured inventory">
 <li class="card">
-  <a class="c-img" href="https://www.gcmchicago.com/details-2015-porsche-911-_991_1_carrera_gts__7~speed_manual__low_miles__full_car_ppf_-used-wp0ab2a96fs124486.html" tabindex="-1" aria-hidden="true"><img src="assets/inv/3522-1024.webp" alt="" width="1024" height="768" loading="lazy" decoding="async"></a>
+  <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/inv/3522-1024.webp" alt="" width="1024" height="768" loading="lazy" decoding="async"></a>
   <div class="c-b">
-    <h3 class="c-t"><a href="https://www.gcmchicago.com/details-2015-porsche-911-_991_1_carrera_gts__7~speed_manual__low_miles__full_car_ppf_-used-wp0ab2a96fs124486.html">2015 Porsche 911 Carrera GTS</a></h3>
+    <h3 class="c-t"><a href="vehicle.html">2015 Porsche 911 Carrera GTS</a></h3>
     <p class="c-pm"><span>Price: <b>$184,900</b></span><span>Mileage: <b>10,093</b></span></p>
     <p class="c-d">3.8L flat-six, 7-speed manual. GT Silver Metallic over Black and Carmine Red, full-car PPF.</p>
     <div class="c-a">
       <button class="ib" type="button" aria-pressed="false" aria-label="Save 2015 Porsche 911 Carrera GTS" title="Save"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg></button>
       <button class="ib" type="button" aria-label="Share 2015 Porsche 911 Carrera GTS" title="Share"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button>
-      <a class="bx sm lt" href="https://www.gcmchicago.com/details-2015-porsche-911-_991_1_carrera_gts__7~speed_manual__low_miles__full_car_ppf_-used-wp0ab2a96fs124486.html" style="margin-left:auto"><span>Details<span class="sr"> of the 2015 Porsche 911 Carrera GTS</span></span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+      <a class="bx sm lt" href="vehicle.html" style="margin-left:auto"><span>Details<span class="sr"> of the 2015 Porsche 911 Carrera GTS</span></span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
     </div>
   </div>
 </li>
 <li class="card">
-  <a class="c-img" href="https://www.gcmchicago.com/details-2019-chevrolet-corvette-_zr1__ztk_track_package__only_946_miles_-used-1g1y32d94k5801379.html" tabindex="-1" aria-hidden="true"><img src="assets/inv/3342-1024.webp" alt="" width="1024" height="768" loading="lazy" decoding="async"></a>
+  <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/inv/3342-1024.webp" alt="" width="1024" height="768" loading="lazy" decoding="async"></a>
   <div class="c-b">
-    <h3 class="c-t"><a href="https://www.gcmchicago.com/details-2019-chevrolet-corvette-_zr1__ztk_track_package__only_946_miles_-used-1g1y32d94k5801379.html">2019 Chevrolet Corvette ZR1</a></h3>
-    <p class="c-pm"><span>Price: <b>$172,790</b></span><span>Mileage: <b>946</b></span></p>
+    <h3 class="c-t"><a href="vehicle.html">2019 Chevrolet Corvette ZR1</a></h3>
+    <p class="c-pm"><span>Price: <b>$171,900</b></span><span>Mileage: <b>946</b></span></p>
     <p class="c-d">6.2L V8, 8-speed automatic. ZTK Track Package. Arctic White over Jet Black.</p>
     <div class="c-a">
       <button class="ib" type="button" aria-pressed="false" aria-label="Save 2019 Chevrolet Corvette ZR1" title="Save"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg></button>
       <button class="ib" type="button" aria-label="Share 2019 Chevrolet Corvette ZR1" title="Share"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button>
-      <a class="bx sm lt" href="https://www.gcmchicago.com/details-2019-chevrolet-corvette-_zr1__ztk_track_package__only_946_miles_-used-1g1y32d94k5801379.html" style="margin-left:auto"><span>Details<span class="sr"> of the 2019 Chevrolet Corvette ZR1</span></span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+      <a class="bx sm lt" href="vehicle.html" style="margin-left:auto"><span>Details<span class="sr"> of the 2019 Chevrolet Corvette ZR1</span></span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
     </div>
   </div>
 </li>
 <li class="card">
-  <a class="c-img" href="https://www.gcmchicago.com/details-2023-dodge-challenger-_demon_170__lightweight_edition__only_1400_miles__ppf_-used-2c3cdzl9xph100598.html" tabindex="-1" aria-hidden="true"><img src="assets/inv/3509-1024.webp" alt="" width="1024" height="768" loading="lazy" decoding="async"></a>
+  <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/inv/3509-1024.webp" alt="" width="1024" height="768" loading="lazy" decoding="async"></a>
   <div class="c-b">
-    <h3 class="c-t"><a href="https://www.gcmchicago.com/details-2023-dodge-challenger-_demon_170__lightweight_edition__only_1400_miles__ppf_-used-2c3cdzl9xph100598.html">2023 Dodge Challenger Demon 170</a></h3>
-    <p class="c-pm"><span>Price: <b>$119,900</b></span><span>Mileage: <b>1,434</b></span></p>
+    <h3 class="c-t"><a href="vehicle.html">2023 Dodge Challenger Demon 170</a></h3>
+    <p class="c-pm"><span>Price: <b>$118,900</b></span><span>Mileage: <b>1,434</b></span></p>
     <p class="c-d">6.2L supercharged V8, automatic. Lightweight Edition, PPF. Plum Crazy Pearlcoat over Black.</p>
     <div class="c-a">
       <button class="ib" type="button" aria-pressed="false" aria-label="Save 2023 Dodge Challenger Demon 170" title="Save"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg></button>
       <button class="ib" type="button" aria-label="Share 2023 Dodge Challenger Demon 170" title="Share"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button>
-      <a class="bx sm lt" href="https://www.gcmchicago.com/details-2023-dodge-challenger-_demon_170__lightweight_edition__only_1400_miles__ppf_-used-2c3cdzl9xph100598.html" style="margin-left:auto"><span>Details<span class="sr"> of the 2023 Dodge Challenger Demon 170</span></span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+      <a class="bx sm lt" href="vehicle.html" style="margin-left:auto"><span>Details<span class="sr"> of the 2023 Dodge Challenger Demon 170</span></span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
     </div>
   </div>
 </li>
 <li class="card">
-  <a class="c-img" href="https://www.gcmchicago.com/details-2020-porsche-718_spyder-_718_spyder__4_0l_6cyl__6~speed_manual__1~owner_-used-wp0cc2a81ls240543.html" tabindex="-1" aria-hidden="true"><img src="assets/inv/3513-1024.webp" alt="" width="1024" height="768" loading="lazy" decoding="async"></a>
+  <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/inv/3513-1024.webp" alt="" width="1024" height="768" loading="lazy" decoding="async"></a>
   <div class="c-b">
-    <h3 class="c-t"><a href="https://www.gcmchicago.com/details-2020-porsche-718_spyder-_718_spyder__4_0l_6cyl__6~speed_manual__1~owner_-used-wp0cc2a81ls240543.html">2020 Porsche 718 Spyder</a></h3>
+    <h3 class="c-t"><a href="vehicle.html">2020 Porsche 718 Spyder</a></h3>
     <p class="c-pm"><span>Price: <b>$119,900</b></span><span>Mileage: <b>20,325</b></span></p>
     <p class="c-d">4.0L flat-six, 6-speed manual. One owner. White over Black.</p>
     <div class="c-a">
       <button class="ib" type="button" aria-pressed="false" aria-label="Save 2020 Porsche 718 Spyder" title="Save"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg></button>
       <button class="ib" type="button" aria-label="Share 2020 Porsche 718 Spyder" title="Share"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button>
-      <a class="bx sm lt" href="https://www.gcmchicago.com/details-2020-porsche-718_spyder-_718_spyder__4_0l_6cyl__6~speed_manual__1~owner_-used-wp0cc2a81ls240543.html" style="margin-left:auto"><span>Details<span class="sr"> of the 2020 Porsche 718 Spyder</span></span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+      <a class="bx sm lt" href="vehicle.html" style="margin-left:auto"><span>Details<span class="sr"> of the 2020 Porsche 718 Spyder</span></span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
     </div>
   </div>
 </li>
 <li class="card">
-  <a class="c-img" href="https://www.gcmchicago.com/details-2024-chevrolet-corvette-_z06_3lz__z07~performance_pkg__carbon_aero_pkg__comp~seats_-used-1g1yf2d34r5604967.html" tabindex="-1" aria-hidden="true"><img src="assets/inv/3460-1024.webp" alt="" width="1024" height="768" loading="lazy" decoding="async"></a>
+  <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/inv/3460-1024.webp" alt="" width="1024" height="768" loading="lazy" decoding="async"></a>
   <div class="c-b">
-    <h3 class="c-t"><a href="https://www.gcmchicago.com/details-2024-chevrolet-corvette-_z06_3lz__z07~performance_pkg__carbon_aero_pkg__comp~seats_-used-1g1yf2d34r5604967.html">2024 Chevrolet Corvette Z06 3LZ</a></h3>
+    <h3 class="c-t"><a href="vehicle.html">2024 Chevrolet Corvette Z06 3LZ</a></h3>
     <p class="c-pm"><span>Price: <b>$123,900</b></span><span>Mileage: <b>5,677</b></span></p>
     <p class="c-d">5.5L V8, 8-speed automatic. Z07 Performance and Carbon Aero packages. Black over Jet Black.</p>
     <div class="c-a">
       <button class="ib" type="button" aria-pressed="false" aria-label="Save 2024 Chevrolet Corvette Z06 3LZ" title="Save"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg></button>
       <button class="ib" type="button" aria-label="Share 2024 Chevrolet Corvette Z06 3LZ" title="Share"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button>
-      <a class="bx sm lt" href="https://www.gcmchicago.com/details-2024-chevrolet-corvette-_z06_3lz__z07~performance_pkg__carbon_aero_pkg__comp~seats_-used-1g1yf2d34r5604967.html" style="margin-left:auto"><span>Details<span class="sr"> of the 2024 Chevrolet Corvette Z06 3LZ</span></span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+      <a class="bx sm lt" href="vehicle.html" style="margin-left:auto"><span>Details<span class="sr"> of the 2024 Chevrolet Corvette Z06 3LZ</span></span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
     </div>
   </div>
 </li>
 <li class="card">
-  <a class="c-img" href="https://www.gcmchicago.com/details-2009-honda-s2000-_2009_s2k__last_year__1_of_324__only_6k_miles__1~owner_-used-jhmap21429s000045.html" tabindex="-1" aria-hidden="true"><img src="assets/inv/3221-1024.webp" alt="" width="1024" height="768" loading="lazy" decoding="async"></a>
+  <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/inv/3221-1024.webp" alt="" width="1024" height="768" loading="lazy" decoding="async"></a>
   <div class="c-b">
-    <h3 class="c-t"><a href="https://www.gcmchicago.com/details-2009-honda-s2000-_2009_s2k__last_year__1_of_324__only_6k_miles__1~owner_-used-jhmap21429s000045.html">2009 Honda S2000</a></h3>
+    <h3 class="c-t"><a href="vehicle.html">2009 Honda S2000</a></h3>
     <p class="c-pm"><span>Price: <b>$69,900</b></span><span>Mileage: <b>6,188</b></span></p>
     <p class="c-d">2.2L four-cylinder, 6-speed manual. Final model year, one owner. Berlina Black over Black.</p>
     <div class="c-a">
       <button class="ib" type="button" aria-pressed="false" aria-label="Save 2009 Honda S2000" title="Save"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg></button>
       <button class="ib" type="button" aria-label="Share 2009 Honda S2000" title="Share"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button>
-      <a class="bx sm lt" href="https://www.gcmchicago.com/details-2009-honda-s2000-_2009_s2k__last_year__1_of_324__only_6k_miles__1~owner_-used-jhmap21429s000045.html" style="margin-left:auto"><span>Details<span class="sr"> of the 2009 Honda S2000</span></span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+      <a class="bx sm lt" href="vehicle.html" style="margin-left:auto"><span>Details<span class="sr"> of the 2009 Honda S2000</span></span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
     </div>
   </div>
 </li>
@@ -674,7 +675,7 @@ h2.kick{font-weight:400}
   <div class="in p-hd"><div><p class="kick">Last 30 days</p><h2 class="t-light" id="prem-t">New listings</h2></div></div>
   <div class="in p-split">
     <div class="stage-w glow" style="--gw:1300px;--gh:900px"><div class="stage"><img id="lot-img" src="assets/lots/03608-2200.webp" alt="McLaren 720S in our showroom" width="2200" height="1467" loading="lazy" decoding="async"><div class="lights"></div><div class="st-nav"><button class="st-p" type="button" aria-label="Previous car" aria-controls="lot-p"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button><button class="st-n" type="button" aria-label="Next car" aria-controls="lot-p"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></div></div></div>
-    <div class="p-r"><ul class="tabs" role="tablist" aria-label="New listings" aria-orientation="vertical"><li><button class="pt" role="tab" type="button" id="lt0" aria-selected="true" tabindex="0" aria-controls="lot-p"><span class="pt-i"><img src="assets/lots/03608-900.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></span><span class="pt-x"><span class="pt-l">720S</span><span class="pt-s">2019 · <b>McLaren</b></span></span></button></li><li><button class="pt" role="tab" type="button" id="lt1" aria-selected="false" tabindex="-1" aria-controls="lot-p"><span class="pt-i"><img src="assets/lots/09386-900.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></span><span class="pt-x"><span class="pt-l">812 Superfast</span><span class="pt-s">2018 · <b>Ferrari</b></span></span></button></li><li><button class="pt" role="tab" type="button" id="lt2" aria-selected="false" tabindex="-1" aria-controls="lot-p"><span class="pt-i"><img src="assets/lots/04778-900.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></span><span class="pt-x"><span class="pt-l">911 GT3 RS</span><span class="pt-s">2019 · <b>Porsche</b></span></span></button></li><li><button class="pt" role="tab" type="button" id="lt3" aria-selected="false" tabindex="-1" aria-controls="lot-p"><span class="pt-i"><img src="assets/lots/04804-900.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></span><span class="pt-x"><span class="pt-l">GT R</span><span class="pt-s">2018 · <b>Mercedes-AMG</b></span></span></button></li></ul></div>
+    <div class="p-r"><ul class="tabs" role="tablist" data-lenis-prevent-horizontal aria-label="New listings" aria-orientation="vertical"><li><button class="pt" role="tab" type="button" id="lt0" aria-selected="true" tabindex="0" aria-controls="lot-p"><span class="pt-i"><img src="assets/lots/03608-900.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></span><span class="pt-x"><span class="pt-l">720S</span><span class="pt-s">2019 · <b>McLaren</b></span></span></button></li><li><button class="pt" role="tab" type="button" id="lt1" aria-selected="false" tabindex="-1" aria-controls="lot-p"><span class="pt-i"><img src="assets/lots/09386-900.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></span><span class="pt-x"><span class="pt-l">812 Superfast</span><span class="pt-s">2018 · <b>Ferrari</b></span></span></button></li><li><button class="pt" role="tab" type="button" id="lt2" aria-selected="false" tabindex="-1" aria-controls="lot-p"><span class="pt-i"><img src="assets/lots/04778-900.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></span><span class="pt-x"><span class="pt-l">911 GT3 RS</span><span class="pt-s">2019 · <b>Porsche</b></span></span></button></li><li><button class="pt" role="tab" type="button" id="lt3" aria-selected="false" tabindex="-1" aria-controls="lot-p"><span class="pt-i"><img src="assets/lots/04804-900.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></span><span class="pt-x"><span class="pt-l">GT R</span><span class="pt-s">2018 · <b>Mercedes-AMG</b></span></span></button></li></ul></div>
   </div>
   <div id="lot-p" role="tabpanel" aria-labelledby="lt0">
     <div class="in lot">
@@ -683,7 +684,7 @@ h2.kick{font-weight:400}
         <h3 class="lot-t" data-k="mm">McLaren 720S</h3>
         <p class="lot-m">Stock <span data-k="stk">P0142</span></p>
         <p class="lot-p" data-k="price">$239,900</p>
-        <div class="lot-a"><a class="bx pri" href="#contact"><span>Ask about this car</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx" href="#"><span>Details</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div>
+        <div class="lot-a"><a class="bx pri" href="#contact"><span>Ask about this car</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx" href="vehicle.html"><span>Details</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div>
       </div>
       <dl class="figs">
         <div><dt class="lab">Mileage</dt><dd><span data-k="mi">6,812</span><small>mi</small></dd></div>
@@ -697,7 +698,7 @@ h2.kick{font-weight:400}
 <div class="panels">
   <section class="pan" aria-labelledby="p1"><img src="assets/about/06339-1600.webp" alt="" width="1600" height="1067" loading="lazy" decoding="async" style="object-position:40% 60%"><p class="kick">Get approved</p><h2 class="t-light" id="p1">Financing</h2><p>Apply online before you visit.</p><a class="bx sm" href="#"><span>Start here</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></section>
   <section class="pan" aria-labelledby="p2"><img src="assets/e-hero-gt2-1440.webp" alt="" width="1440" height="960" loading="lazy" decoding="async" style="object-position:30% 55%"><p class="kick">Get your offer</p><h2 class="t-light" id="p2">We buy cars</h2><p>Even if you don't buy one of ours.</p><a class="bx sm" href="#sell-page"><span>Get an offer</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></section>
-  <section class="pan" aria-labelledby="p3"><img src="assets/e-pan-collection.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async" style="object-position:50% 58%"><p class="kick">Inventory</p><h2 class="t-light" id="p3">Our collection</h2><p>Everything currently on the floor.</p><a class="bx sm" href="#"><span>View all</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></section>
+  <section class="pan" aria-labelledby="p3"><img src="assets/e-pan-collection.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async" style="object-position:50% 58%"><p class="kick">Inventory</p><h2 class="t-light" id="p3">Our collection</h2><p>Everything currently on the floor.</p><a class="bx sm" href="inventory.html"><span>View all</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></section>
 </div>
 
 <section class="rev" aria-labelledby="rev-t">
@@ -715,7 +716,7 @@ h2.kick{font-weight:400}
 
 <section class="ig" aria-labelledby="ig-t"><div class="in">
   <div class="hd"><div><p class="kick">Instagram</p><h2 class="t-light" id="ig-t">On the floor</h2></div><div class="r"><a class="bx" href="#"><span>Follow on Instagram</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.5"/><circle cx="8" cy="8" r="2.8"/><circle cx="11.6" cy="4.4" r=".6" fill="currentColor" stroke="none"/></svg></i></a></div></div>
-  <div class="sheet"><a class="ig-t" href="#"><img src="assets/d-ig-gt3rs.webp" alt="Porsche 911 GT3 RS side decal" width="720" height="720" loading="lazy" decoding="async"><span class="ig-o"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.5"/><circle cx="8" cy="8" r="2.8"/><circle cx="11.6" cy="4.4" r=".6" fill="currentColor" stroke="none"/></svg>View post</span></a><a class="ig-t" href="#"><img src="assets/d-ig-720.webp" alt="McLaren 720S headlight" width="720" height="720" loading="lazy" decoding="async"><span class="ig-o"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.5"/><circle cx="8" cy="8" r="2.8"/><circle cx="11.6" cy="4.4" r=".6" fill="currentColor" stroke="none"/></svg>View post</span></a><a class="ig-t" href="#"><img src="assets/d-ig-gtr.webp" alt="Mercedes-AMG GT R wheel and caliper" width="720" height="720" loading="lazy" decoding="async"><span class="ig-o"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.5"/><circle cx="8" cy="8" r="2.8"/><circle cx="11.6" cy="4.4" r=".6" fill="currentColor" stroke="none"/></svg>View post</span></a><a class="ig-t" href="#"><img src="assets/e-cs-812.webp" alt="Ferrari 812 Superfast fender and shield" width="720" height="720" loading="lazy" decoding="async"><span class="ig-o"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.5"/><circle cx="8" cy="8" r="2.8"/><circle cx="11.6" cy="4.4" r=".6" fill="currentColor" stroke="none"/></svg>View post</span></a><a class="ig-t" href="#"><img src="assets/d-ig-nsx.webp" alt="Acura NSX wheel" width="720" height="720" loading="lazy" decoding="async"><span class="ig-o"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.5"/><circle cx="8" cy="8" r="2.8"/><circle cx="11.6" cy="4.4" r=".6" fill="currentColor" stroke="none"/></svg>View post</span></a><a class="ig-t" href="#"><img src="assets/e-cs-e46light.webp" alt="BMW M3 (E46) headlight" width="720" height="720" loading="lazy" decoding="async"><span class="ig-o"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.5"/><circle cx="8" cy="8" r="2.8"/><circle cx="11.6" cy="4.4" r=".6" fill="currentColor" stroke="none"/></svg>View post</span></a></div>
+  <div class="sheet" data-lenis-prevent-horizontal><a class="ig-t" href="#"><img src="assets/d-ig-gt3rs.webp" alt="Porsche 911 GT3 RS side decal" width="720" height="720" loading="lazy" decoding="async"><span class="ig-o"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.5"/><circle cx="8" cy="8" r="2.8"/><circle cx="11.6" cy="4.4" r=".6" fill="currentColor" stroke="none"/></svg>View post</span></a><a class="ig-t" href="#"><img src="assets/d-ig-720.webp" alt="McLaren 720S headlight" width="720" height="720" loading="lazy" decoding="async"><span class="ig-o"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.5"/><circle cx="8" cy="8" r="2.8"/><circle cx="11.6" cy="4.4" r=".6" fill="currentColor" stroke="none"/></svg>View post</span></a><a class="ig-t" href="#"><img src="assets/d-ig-gtr.webp" alt="Mercedes-AMG GT R wheel and caliper" width="720" height="720" loading="lazy" decoding="async"><span class="ig-o"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.5"/><circle cx="8" cy="8" r="2.8"/><circle cx="11.6" cy="4.4" r=".6" fill="currentColor" stroke="none"/></svg>View post</span></a><a class="ig-t" href="#"><img src="assets/e-cs-812.webp" alt="Ferrari 812 Superfast fender and shield" width="720" height="720" loading="lazy" decoding="async"><span class="ig-o"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.5"/><circle cx="8" cy="8" r="2.8"/><circle cx="11.6" cy="4.4" r=".6" fill="currentColor" stroke="none"/></svg>View post</span></a><a class="ig-t" href="#"><img src="assets/d-ig-nsx.webp" alt="Acura NSX wheel" width="720" height="720" loading="lazy" decoding="async"><span class="ig-o"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.5"/><circle cx="8" cy="8" r="2.8"/><circle cx="11.6" cy="4.4" r=".6" fill="currentColor" stroke="none"/></svg>View post</span></a><a class="ig-t" href="#"><img src="assets/e-cs-e46light.webp" alt="BMW M3 (E46) headlight" width="720" height="720" loading="lazy" decoding="async"><span class="ig-o"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.5"/><circle cx="8" cy="8" r="2.8"/><circle cx="11.6" cy="4.4" r=".6" fill="currentColor" stroke="none"/></svg>View post</span></a></div>
 </div></section>
 </main>
 
@@ -733,7 +734,7 @@ h2.kick{font-weight:400}
     <div id="map" aria-label="Map of 3880 E. Main Street, St. Charles"><p class="fb">Map loads here</p></div>
   </div>
   <div class="in base"><p class="small" style="margin:0;padding:0">© 2026 Gold Coast Motors Inc.</p>
-    <ul><li><a href="#">Inventory</a></li><li><a href="#">Sold</a></li><li><a href="#">Financing</a></li><li><a href="#sell">Sell your car</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <ul><li><a href="inventory.html">Inventory</a></li><li><a href="#">Sold</a></li><li><a href="#">Financing</a></li><li><a href="#sell">Sell your car</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
 </footer>
 
 <script>
@@ -866,6 +867,16 @@ h2.kick{font-weight:400}
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+<script>
+/* smooth scroll (Lenis), on the GSAP ticker so there is one loop; not built under reduced motion */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.Lenis) return;
+  const g = window.gsap && window.ScrollTrigger;
+  const lenis = window.gcmLenis = new Lenis({ autoRaf: !g, anchors: { offset: -84 } });
+  if (g) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+})();
+</script>
 <script>
 /* One idea: lights in the showroom. Nothing travels; each photograph waits in low light and the lights come up
    as it reaches the middle of the screen, following the reader's scroll. The static page is complete without it;
