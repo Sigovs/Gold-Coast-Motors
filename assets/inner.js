@@ -103,15 +103,15 @@
       on.forEach(v => chip(`${LABEL[v.k]}: ${FMT[v.k](v.a, v.b, v.lo, v.hi)}`, () => { v.x.value = v.lo; v.y.value = v.hi; apply(); v.x.focus(); }));
       const nb = $('.tb-x b', form), nf = ALL.filter(k => f[k]).length + on.length; nb.hidden = !nf; nb.textContent = nf;
       clr.hidden = !filtered; none.hidden = shown.length > 0; grid.hidden = shown.length === 0; pgn.hidden = filtered;
-      const u = new URLSearchParams(); if (view === 'grid') u.set('view', 'grid'); if (f.q) u.set('q', f.q); ALL.forEach(k => { if (f[k]) u.set(k, f[k]); }); if (f.sort && f.sort !== 'price-d') u.set('sort', f.sort);
+      const u = new URLSearchParams(); if (view === 'list') u.set('view', 'list'); if (f.q) u.set('q', f.q); ALL.forEach(k => { if (f[k]) u.set(k, f[k]); }); if (f.sort && f.sort !== 'price-d') u.set('sort', f.sort);
       on.forEach(v => { if (v.a > v.lo) u.set(v.k + '0', v.a); if (v.b < v.hi) u.set(v.k + '1', v.b); });
       history.replaceState(null, '', u.toString() ? `?${u}` : location.pathname);
     };
     form.addEventListener('input', apply); form.addEventListener('submit', e => e.preventDefault());
     /* list or grid: remembered in this browser, carried in the address as ?view=grid */
-    const vbs = $$('.vw button'), VKEY = 'gcm-view';
-    let view = params.get('view') || (() => { try { return localStorage.getItem(VKEY); } catch (e) { return null; } })() || 'list';
-    const setView = v => { view = v === 'grid' ? 'grid' : 'list'; grid.classList.toggle('g', view === 'grid'); vbs.forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view)); try { localStorage.setItem(VKEY, view); } catch (e) {} };
+    const vbs = $$('.vw button'), VKEY = 'gcm-view2';
+    let view = params.get('view') || (() => { try { return localStorage.getItem(VKEY); } catch (e) { return null; } })() || 'grid';
+    const setView = v => { view = v === 'list' ? 'list' : 'grid'; grid.classList.toggle('g', view === 'grid'); vbs.forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view)); try { localStorage.setItem(VKEY, view); } catch (e) {} };
     vbs.forEach(b => b.addEventListener('click', () => { setView(b.dataset.view); apply(); }));
     setView(view);
     /* phone: the criteria open from one button. The sort select lives on the results line (form="tb") */
