@@ -534,7 +534,7 @@ html{scroll-padding-top:84px}
 .tb-x b{display:grid;place-items:center;min-width:22px;height:22px;margin-left:auto;padding:0 6px;border-radius:2px;background:var(--ink);color:#0a0d12;font-weight:500;letter-spacing:0}
 .tb-x[aria-expanded=true]{border-color:var(--ink)}
 .tb-x:focus{outline:none}.tb-x:focus-visible{outline:2px solid var(--or);outline-offset:3px}
-.tb-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) repeat(2,minmax(0,1.5fr));gap:14px 10px;align-items:end}
+.tb-c{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 10px;align-items:end}
 .tb-c .rg{margin:0 0 0 clamp(14px,1.8vw,28px)}
 .tb .f{gap:0}
 .tb input,.tb select{height:52px;padding:0 16px;font-size:15px;color:var(--ink);background-color:#10141b;border:1px solid rgb(236 238 241/.13);border-radius:var(--r);transition:border-color .2s,box-shadow .2s;text-overflow:ellipsis}
@@ -594,7 +594,16 @@ html[data-slider=c] .rg{row-gap:14px}html[data-slider=c] .rg-s{margin-top:-8px}
 .q-go svg{width:18px;height:18px;stroke-width:1.7}
 .tb .q input:focus + .q-go{background:var(--or)}
 /* sort: not a criterion. It sits on the results line as text, with no field around it */
-.srt{display:inline-flex;align-items:center;gap:16px;margin-left:auto;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+/* view switch: two joined squares; the lit one is the view in use */
+.vw{display:inline-flex;margin-left:auto;border-radius:var(--r);border:1px solid rgb(236 238 241/.2)}
+.vw button{display:grid;place-items:center;width:44px;height:42px;padding:0;border:0;background:none;color:var(--ink3);cursor:pointer;transition:color .2s,background-color .2s}
+.vw button + button{border-left:1px solid rgb(236 238 241/.2)}
+.vw button svg{width:17px;height:17px;stroke-width:1.5}
+.vw button:hover{color:var(--ink)}
+.vw button[aria-pressed=true]{color:#0a0d12;background:var(--ink)}
+.vw button:focus{outline:none}.vw button:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+html:not(.js) .vw{display:none}
+.srt{display:inline-flex;align-items:center;gap:16px;margin-left:8px;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
 .srt select{height:44px;padding:0 38px 0 14px;border:1px solid transparent;border-radius:var(--r);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5l3 3 3-3' fill='none' stroke='%23ff4500' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center/10px;color:var(--ink);font:inherit;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;appearance:none;-webkit-appearance:none;transition:color .2s}
 .srt select:hover{color:#fff}
 .srt select option{background:#10141b;color:var(--ink);text-transform:none;letter-spacing:0}
@@ -611,6 +620,71 @@ html[data-slider=c] .rg{row-gap:14px}html[data-slider=c] .rg-s{margin-top:-8px}
 .grid .c-img img{object-position:50% 60%}
 .c-img{background:#0d1016}
 .c-t a{transition:color .2s}.c-t a:hover{color:#fff}
+/* LIST VIEW (client, December): one car per row.
+   Photo left with Save / Send / Share under it; name, price and the feed facts beside it;
+   the description across the whole row; then Carfax and HD video left, the four actions right. */
+.lst{display:grid;gap:20px;margin:0;padding:0;list-style:none}
+.lrow{display:grid;grid-template-columns:clamp(280px,27vw,400px) minmax(0,1fr);gap:0 clamp(24px,2.6vw,40px);padding:20px;overflow:visible}
+.lrow .c-img{border-radius:4px;aspect-ratio:4/3}
+.lrow .c-img img{object-position:50% 60%}
+.lr-i{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.lr-b{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:44px;padding:0 10px;border-radius:var(--r);border:1px solid rgb(236 238 241/.14);background:none;color:var(--ink2);font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:border-color .25s,color .25s}
+.lr-b svg{width:16px;height:16px;transition:color .25s}
+.lr-b:hover{border-color:var(--ink);color:var(--ink)}
+.lr-b:focus{outline:none}.lr-b:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.lr-b .on{display:none}
+.lr-b[aria-pressed=true]{color:var(--ink)}.lr-b[aria-pressed=true] svg{color:var(--or);fill:currentColor}
+.lr-b[aria-pressed=true] .on{display:inline}.lr-b[aria-pressed=true] .off{display:none}
+.lr-x{min-width:0;padding-top:4px}
+.lr-h{display:flex;justify-content:space-between;align-items:flex-start;gap:16px 32px}
+.lrow .c-t{font-size:clamp(26px,2.3vw,34px);line-height:1.05}
+.lr-p{flex:none;font-family:var(--disp);font-weight:600;font-size:clamp(32px,2.8vw,40px);line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.lr-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 40px;margin:28px 0 0}
+.lr-f > div{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:baseline;gap:12px}
+.lr-f dt{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.lr-f dd{margin:0;font-size:15px;line-height:1.4;color:var(--ink);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.lr-d{grid-column:1/-1;margin-top:22px;font-size:15px;line-height:1.6;color:var(--ink2)}
+.lr-a{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;margin-top:22px}
+.lr-l,.lr-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lr-cfx{display:inline-flex;margin-right:6px;border-radius:2px;transition:opacity .25s}
+.lr-cfx img{width:auto;height:44px;padding:5px 8px 5px 6px;border-radius:2px;background:#fff;box-sizing:border-box}
+.lr-cfx:hover{opacity:.82}
+.lr-cfx:focus{outline:none}.lr-cfx:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.lrow .bx.sm{background:none}.lrow .bx.sm.lt{background:var(--ink)}
+@media (max-width:1100px){
+  .lr-f{grid-template-columns:1fr;gap:10px}
+  .lr-r{width:100%}.lr-r .bx{flex:1 1 calc(50% - 4px)}
+}
+@media (max-width:760px){
+  .lrow{grid-template-columns:1fr;padding:14px}
+  .lr-x{margin-top:26px;padding:0 4px}.lr-h{flex-direction:column;gap:14px}
+  .lr-f{margin-top:22px}.lr-f > div{grid-template-columns:118px minmax(0,1fr)}
+  .lr-d,.lr-a{padding:0 4px}
+  .lr-r .bx{flex:1 1 100%}
+}
+/* GRID VIEW: the same rows, set three across as the homepage card */
+.lst.g{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lst.g .lrow{grid-template-columns:minmax(0,1fr);padding:0;overflow:hidden;align-content:start;grid-template-rows:auto auto 1fr}
+.lst.g .c-img{border-radius:0;aspect-ratio:16/10}
+.lst.g .lr-i{margin:14px 24px 0;gap:6px}
+.lst.g .lr-b{padding:0 6px;gap:7px;letter-spacing:.08em}
+.lst.g .lr-x{padding:22px 24px 0}
+.lst.g .lr-h{flex-direction:column;gap:12px}
+.lst.g .c-t{font-size:24px;line-height:1.1}
+.lst.g .lr-p{font-size:30px}
+.lst.g .lr-f{grid-template-columns:1fr;gap:8px;margin-top:18px}
+.lst.g .lr-f > div{grid-template-columns:122px minmax(0,1fr)}
+.lst.g .lr-f > div:nth-child(5),.lst.g .lr-f > div:nth-child(7){display:none}
+.lst.g .lr-d{display:none}
+.lst.g .lr-a{align-self:end;padding:22px 24px 24px;margin-top:0}
+.lst.g .lr-l{display:none}
+.lst.g .lr-r{width:100%}
+.lst.g .lr-r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lst.g .lr-r .bx{display:none}.lst.g .lr-r .bx:nth-child(3),.lst.g .lr-r .bx.lt{display:inline-flex}.lst.g .lr-r .bx.lt{order:-1}
+.lst.g .lr-r .bx{min-width:0;padding-left:12px;gap:8px;letter-spacing:.08em}
+@media (max-width:1100px){.lst.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1280px){.lst.g .lr-r{grid-template-columns:1fr}}
+@media (max-width:760px){.lst.g{grid-template-columns:1fr}.lst.g .lr-x{margin-top:0}.lst.g .lr-d,.lst.g .lr-a{padding-left:24px;padding-right:24px}}
 /* empty state: a result the filters can really produce */
 .none{padding:88px 0 72px;text-align:center}
 .none h2{font-size:clamp(36px,3.4vw,52px)}
@@ -672,6 +746,9 @@ html:not(.js) .g-stage .st-nav,html:not(.js) .g-full,html:not(.js) .g-thumbs{dis
 .g-thumbs button[aria-current=true]{box-shadow:0 0 0 1px var(--or)}
 .g-thumbs button[aria-current=true] img{filter:none}
 .g-thumbs button:focus{outline:none}.g-thumbs button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+/* documents under the photographs: Carfax, window sticker, video */
+.g-docs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
+.g-docs .lr-cfx{margin-right:8px}
 /* the reading column under the gallery */
 .v-sec{margin-top:88px}
 .v-sec > h2{font-family:var(--disp);font-weight:300;font-size:clamp(36px,3.2vw,48px);line-height:.95;letter-spacing:.01em;text-transform:uppercase}
@@ -804,12 +881,12 @@ html:not(.js) .g-stage .st-nav,html:not(.js) .g-full,html:not(.js) .g-thumbs{dis
 }
 @media (max-width:640px){
   html.js .tb{gap:12px}.more-s .cards{grid-template-columns:1fr}.tb .q input{height:56px;font-size:16px;padding-left:18px}.q-go{width:40px;height:40px}
-  .st{margin:28px 0 32px}.srt{width:100%;margin:0;justify-content:space-between;order:9}
+  .st{margin:28px 0 32px}.srt{width:100%;margin:0;justify-content:space-between;order:9}.vw{order:8}
   html.js .tb-x{display:flex}html.js .tb-c:not(.open){display:none}html.js .tb-c{margin-top:8px}
   .gal-g{grid-template-columns:repeat(2,minmax(0,1fr))}.v-gal{padding-bottom:88px}.dis summary{padding:0 16px}.dis .eq{padding:0 4px}.dis summary h2{font-size:22px}
   .panels.two .pan::after{background:linear-gradient(180deg,rgb(7 9 12/.9) 0,rgb(7 9 12/.74) 48%,rgb(7 9 12/.2) 78%,rgb(11 15 19/.5) 100%)}
 
-  .tb-c{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}.tb-c .f:nth-of-type(3){grid-column:1/-1}.tb-c .rg{grid-column:1/-1;margin:14px 0 0}.tb-c .f{order:-1}
+  .tb-c{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}.tb-c .f:nth-of-type(3){grid-column:auto}.tb-c .f:nth-of-type(5){grid-column:1/-1}.tb-c .rg{grid-column:1/-1;margin:14px 0 0}.tb-c .f{order:-1}
   .grid{grid-template-columns:1fr}
   .spec,.ov-cols,.eq{grid-template-columns:1fr;gap:24px}.ov-cols ul.two{columns:1}
   .ov-cols,.eq{gap:36px}

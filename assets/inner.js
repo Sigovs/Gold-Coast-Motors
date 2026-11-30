@@ -55,7 +55,7 @@
       miles: (a, b, lo, hi) => `${k(a)} – ${k(b)}${b >= hi ? '+' : ''} mi`
     };
     const ONE = { price: (n, top) => `$${k(n)}${top ? '+' : ''}`, miles: (n, top) => `${k(n)}${top ? '+' : ''} mi` };
-    const LABEL = { year: 'Year', make: 'Make', model: 'Model', price: 'Price', miles: 'Mileage' }, SEL = ['year', 'make', 'model'];
+    const LABEL = { year: 'Year', make: 'Make', model: 'Model', price: 'Price', miles: 'Mileage' }, SEL = ['year', 'make', 'model'], RSEL = ['price', 'miles'], ALL = ['year', 'make', 'model', 'price', 'miles'];
     /* the model list follows the chosen make */
     const mopts = $$('option[data-make]', form.elements.model);
     const models = () => { const mk = form.elements.make.value, ms = form.elements.model; mopts.forEach(o => { o.hidden = o.disabled = !!mk && o.dataset.make !== mk; }); if (ms.selectedOptions[0] && ms.selectedOptions[0].disabled) ms.value = ''; };
@@ -85,6 +85,7 @@
         const d = c.dataset;
         if (q && !d.text.includes(q)) return false;
         for (const k of SEL) if (f[k] && d[k] !== f[k]) return false;
+        for (const k of RSEL) if (f[k]) { const [lo, hi] = f[k].split('-').map(Number), n = Number(d[k]); if (n < lo || n > hi) return false; }
         for (const v of on) { const n = Number(d[v.k]); if (n < v.a || (v.b < v.hi && n > v.b)) return false; }
         return true;
       };
@@ -92,26 +93,32 @@
       const shown = cards.filter(hit).sort((a, b) => (Number(a.dataset[key]) - Number(b.dataset[key])) * (dir === 'd' ? -1 : 1));
       cards.forEach(c => { c.hidden = !shown.includes(c); });
       shown.forEach(c => grid.appendChild(c));
-      SEL.forEach(k => form.elements[k].classList.toggle('on', !!f[k]));
-      const filtered = !!(q || SEL.some(k => f[k]) || on.length);
+      ALL.forEach(k => form.elements[k].classList.toggle('on', !!f[k]));
+      const filtered = !!(q || ALL.some(k => f[k]) || on.length);
       stat.textContent = !filtered ? `Showing 1–${shown.length} of ${total}` : shown.length ? `${shown.length} ${shown.length === 1 ? 'match' : 'matches'}` : 'No matches';
       chips.innerHTML = '';
       const chip = (label, off) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.innerHTML = `<span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>`; b.firstChild.textContent = label; b.setAttribute('aria-label', `Remove filter: ${label}`); b.addEventListener('click', off); chips.appendChild(b); };
       if (q) chip(`“${f.q.trim()}”`, () => { form.elements.q.value = ''; apply(); });
-      SEL.forEach(k => { if (f[k]) chip(`${LABEL[k]}: ${f[k]}`, () => { const el = form.elements[k]; el.value = ''; models(); apply(); el.focus(); }); });
+      ALL.forEach(k => { if (f[k]) chip(`${LABEL[k]}: ${form.elements[k].selectedOptions[0].textContent}`, () => { const el = form.elements[k]; el.value = ''; models(); apply(); el.focus(); }); });
       on.forEach(v => chip(`${LABEL[v.k]}: ${FMT[v.k](v.a, v.b, v.lo, v.hi)}`, () => { v.x.value = v.lo; v.y.value = v.hi; apply(); v.x.focus(); }));
-      const nb = $('.tb-x b', form), nf = SEL.filter(k => f[k]).length + on.length; nb.hidden = !nf; nb.textContent = nf;
+      const nb = $('.tb-x b', form), nf = ALL.filter(k => f[k]).length + on.length; nb.hidden = !nf; nb.textContent = nf;
       clr.hidden = !filtered; none.hidden = shown.length > 0; grid.hidden = shown.length === 0; pgn.hidden = filtered;
-      const u = new URLSearchParams(); if (document.documentElement.dataset.slider) u.set('slider', document.documentElement.dataset.slider); if (f.q) u.set('q', f.q); SEL.forEach(k => { if (f[k]) u.set(k, f[k]); }); if (f.sort && f.sort !== 'price-d') u.set('sort', f.sort);
+      const u = new URLSearchParams(); if (view === 'grid') u.set('view', 'grid'); if (f.q) u.set('q', f.q); ALL.forEach(k => { if (f[k]) u.set(k, f[k]); }); if (f.sort && f.sort !== 'price-d') u.set('sort', f.sort);
       on.forEach(v => { if (v.a > v.lo) u.set(v.k + '0', v.a); if (v.b < v.hi) u.set(v.k + '1', v.b); });
       history.replaceState(null, '', u.toString() ? `?${u}` : location.pathname);
     };
     form.addEventListener('input', apply); form.addEventListener('submit', e => e.preventDefault());
+    /* list or grid: remembered in this browser, carried in the address as ?view=grid */
+    const vbs = $$('.vw button'), VKEY = 'gcm-view';
+    let view = params.get('view') || (() => { try { return localStorage.getItem(VKEY); } catch (e) { return null; } })() || 'list';
+    const setView = v => { view = v === 'grid' ? 'grid' : 'list'; grid.classList.toggle('g', view === 'grid'); vbs.forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view)); try { localStorage.setItem(VKEY, view); } catch (e) {} };
+    vbs.forEach(b => b.addEventListener('click', () => { setView(b.dataset.view); apply(); }));
+    setView(view);
     /* phone: the criteria open from one button. The sort select lives on the results line (form="tb") */
     const tx = $('.tb-x', form), tc = $('.tb-c', form);
     form.elements.sort.addEventListener('input', apply);
     tx.addEventListener('click', () => { const o = tc.classList.toggle('open'); tx.setAttribute('aria-expanded', o); });
-    if ([...new URLSearchParams(location.search).keys()].some(k => !['q', 'sort', 'slider'].includes(k))) { tc.classList.add('open'); tx.setAttribute('aria-expanded', 'true'); }
+    if ([...new URLSearchParams(location.search).keys()].some(k => !['q', 'sort', 'view'].includes(k))) { tc.classList.add('open'); tx.setAttribute('aria-expanded', 'true'); }
     models();
     const reset = () => { form.reset(); models(); apply(); form.elements.q.focus(); };
     clr.addEventListener('click', reset); $('#none-clear').addEventListener('click', reset);

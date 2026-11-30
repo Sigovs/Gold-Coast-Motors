@@ -10,7 +10,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@300;400;500;600;700;800&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
 <link rel="stylesheet" href="assets/inner.css">
-<script>var gcmS=new URLSearchParams(location.search).get("slider");if(gcmS)document.documentElement.setAttribute("data-slider",gcmS);</script>
 </head>
 <body>
 <header class="hdr flow">
@@ -43,166 +42,190 @@
     <label class="f"><span class="sr">Year</span><select name="year"><option value="">Any year</option><option value="2024">2024</option><option value="2023">2023</option><option value="2020">2020</option><option value="2019">2019</option><option value="2016">2016</option><option value="2015">2015</option><option value="2006">2006</option><option value="1998">1998</option></select></label>
     <label class="f"><span class="sr">Make</span><select name="make"><option value="">All makes</option><option value="Aston Martin">Aston Martin</option><option value="Chevrolet">Chevrolet</option><option value="Dodge">Dodge</option><option value="Hummer">Hummer</option><option value="Porsche">Porsche</option><option value="Toyota">Toyota</option></select></label>
     <label class="f"><span class="sr">Model</span><select name="model"><option value="">All models</option><option value="718" data-make="Porsche">718</option><option value="911" data-make="Porsche">911</option><option value="Challenger" data-make="Dodge">Challenger</option><option value="Corvette" data-make="Chevrolet">Corvette</option><option value="DBX" data-make="Aston Martin">DBX</option><option value="H1" data-make="Hummer">H1</option><option value="Supra" data-make="Toyota">Supra</option></select></label>
-    <fieldset class="rg" data-k="price" data-min="0" data-max="300000"><legend class="sr">Price</legend><span class="rg-l" aria-hidden="true">Price</span><div class="rg-t"><input type="range" name="price0" min="0" max="300000" step="5000" value="0" aria-label="Price, from"><input type="range" name="price1" min="0" max="300000" step="5000" value="300000" aria-label="Price, to"><b class="rg-v" data-i="0" aria-hidden="true"></b><b class="rg-v" data-i="1" aria-hidden="true"></b></div><div class="rg-s" aria-hidden="true"><span>$0</span><span>$75k</span><span>$150k</span><span>$225k</span><span>$300k+</span></div></fieldset>
-    <fieldset class="rg" data-k="miles" data-min="0" data-max="160000"><legend class="sr">Mileage</legend><span class="rg-l" aria-hidden="true">Mileage</span><div class="rg-t"><input type="range" name="miles0" min="0" max="160000" step="5000" value="0" aria-label="Mileage, from"><input type="range" name="miles1" min="0" max="160000" step="5000" value="160000" aria-label="Mileage, to"><b class="rg-v" data-i="0" aria-hidden="true"></b><b class="rg-v" data-i="1" aria-hidden="true"></b></div><div class="rg-s" aria-hidden="true"><span>0</span><span>40k</span><span>80k</span><span>120k</span><span>160k+</span></div></fieldset>
+    <label class="f"><span class="sr">Price</span><select name="price"><option value="">Any price</option><option value="0-49999">Under $50,000</option><option value="50000-99999">$50,000 – $100,000</option><option value="100000-149999">$100,000 – $150,000</option><option value="150000-199999">$150,000 – $200,000</option><option value="200000-99999999">$200,000 and up</option></select></label>
+    <label class="f"><span class="sr">Mileage</span><select name="miles"><option value="">Any mileage</option><option value="0-4999">Under 5,000</option><option value="0-14999">Under 15,000</option><option value="0-29999">Under 30,000</option><option value="0-59999">Under 60,000</option></select></label>
     </div>
   </form>
-  <div class="st"><p class="lab" id="stat" role="status" aria-live="polite">Showing 1–12 of 73</p><span id="chips" style="display:contents"></span><button class="lnk" id="clear" type="button" hidden>Clear all</button><label class="srt"><span>Sort by</span><select name="sort" form="tb"><option value="price-d">Price: high to low</option><option value="price-a">Price: low to high</option><option value="year-d">Year: newest first</option><option value="year-a">Year: oldest first</option><option value="miles-a">Mileage: lowest first</option></select></label><span class="sr" id="srp-say" role="status"></span></div>
-  <ul class="grid" id="grid" data-total="73" aria-label="Current inventory">
-<li class="card" data-make="Toyota" data-model="Supra" data-price="279900" data-year="1998" data-miles="43501" data-trans="manual" data-text="1998 toyota supra turbo 3.0l i6, 6-speed manual. quicksilver fx over black. stock 0968">
-  <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/0968.webp" alt="" width="800" height="600" decoding="async"></a>
-  <div class="c-b">
-    <h2 class="c-t"><a href="vehicle.html">1998 Toyota Supra Turbo</a></h2>
-    <p class="c-pm"><span>Price: <b>$279,900</b></span><span>Mileage: <b>43,501</b></span></p>
-    <p class="c-d">3.0L I6, 6-speed manual. Quicksilver FX over Black.</p>
-    <div class="c-a">
-      <button class="ib" type="button" data-save="0968" aria-pressed="false" aria-label="Save 1998 Toyota Supra Turbo" title="Save"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg></button>
-      <button class="ib" type="button" data-share="vehicle.html" data-title="1998 Toyota Supra Turbo" aria-label="Share 1998 Toyota Supra Turbo" title="Share"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button>
-      <a class="bx sm lt" href="vehicle.html" style="margin-left:auto"><span>Details</span><span class="sr"> of the 1998 Toyota Supra Turbo</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
-    </div>
+  <div class="st"><p class="lab" id="stat" role="status" aria-live="polite">Showing 1–12 of 73</p><span id="chips" style="display:contents"></span><button class="lnk" id="clear" type="button" hidden>Clear all</button><div class="vw" role="group" aria-label="View"><button type="button" data-view="list" aria-pressed="true" aria-label="List view" title="List view"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><button type="button" data-view="grid" aria-pressed="false" aria-label="Grid view" title="Grid view"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx=".6"/><rect x="9" y="2" width="5" height="5" rx=".6"/><rect x="2" y="9" width="5" height="5" rx=".6"/><rect x="9" y="9" width="5" height="5" rx=".6"/></svg></button></div><label class="srt"><span>Sort by</span><select name="sort" form="tb"><option value="price-d">Price: high to low</option><option value="price-a">Price: low to high</option><option value="year-d">Year: newest first</option><option value="year-a">Year: oldest first</option><option value="miles-a">Mileage: lowest first</option></select></label><span class="sr" id="srp-say" role="status"></span></div>
+  <ul class="lst" id="grid" data-total="73" aria-label="Current inventory">
+<li class="card lrow" data-make="Toyota" data-model="Supra" data-price="279900" data-year="1998" data-miles="43501" data-text="1998 toyota supra turbo 3.0l i6, 6-speed manual. quicksilver fx over black. stock 0968 jt2de82a7w1003268">
+  <div class="lr-m">
+    <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/0968.webp" alt="" width="800" height="600" decoding="async"></a>
+    <div class="lr-i"><button class="lr-b" type="button" data-save="0968" aria-pressed="false" aria-label="Save 1998 Toyota Supra Turbo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg><span class="off">Save</span><span class="on">Saved</span></button><a class="lr-b" href="mailto:?subject=1998 Toyota Supra Turbo%20at%20Gold%20Coast%20Motors" aria-label="Send 1998 Toyota Supra Turbo by email"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.4"/><path d="M2.2 4l5.8 4.6L13.8 4"/></svg><span>Send</span></a><button class="lr-b" type="button" data-share="vehicle.html" data-title="1998 Toyota Supra Turbo" aria-label="Share 1998 Toyota Supra Turbo"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg><span>Share</span></button></div>
+  </div>
+  <div class="lr-x">
+    <div class="lr-h"><h2 class="c-t"><a href="vehicle.html">1998 Toyota Supra Turbo</a></h2><p class="lr-p"><span class="sr">Price </span>$279,900</p></div>
+    <dl class="lr-f"><div><dt>Mileage</dt><dd>43,501</dd></div><div><dt>Engine</dt><dd>3.0L I6</dd></div><div><dt>Transmission</dt><dd>6-speed manual</dd></div><div><dt>Exterior</dt><dd>Quicksilver FX (Met)</dd></div><div><dt>Interior</dt><dd>Black</dd></div><div><dt>Stock</dt><dd>0968</dd></div><div><dt>VIN</dt><dd>JT2DE82A7W1003268</dd></div></dl>
+  </div>
+  <p class="lr-d">3.0L I6, 6-speed manual. Quicksilver FX over Black.</p>
+  <div class="lr-a">
+    <div class="lr-l"><a class="lr-cfx" href="#" target="_blank" rel="noopener" aria-label="Carfax report for the 1998 Toyota Supra Turbo"><img src="assets/brand/carfax-showme.svg" alt="" width="301" height="105" loading="lazy"></a><a class="bx sm" href="vehicle.html"><span>HD video</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="2"/><path d="M6.7 6v4l3.4-2z" fill="currentColor" stroke="none"/></svg></i></a></div>
+    <div class="lr-r"><a class="bx sm" href="#"><span>Apply for credit</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="#"><span>Schedule test drive</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="vehicle.html#ask"><span>Contact</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm lt" href="vehicle.html"><span>View details</span><span class="sr"> of the 1998 Toyota Supra Turbo</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div>
   </div>
 </li>
-<li class="card" data-make="Hummer" data-model="H1" data-price="219900" data-year="2006" data-miles="35720" data-trans="automatic" data-text="2006 hummer h1 alpha wagon 6.6l v8, 5-speed automatic. black over black and brown. stock 3351">
-  <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3351.webp" alt="" width="800" height="600" decoding="async"></a>
-  <div class="c-b">
-    <h2 class="c-t"><a href="vehicle.html">2006 Hummer H1 Alpha Wagon</a></h2>
-    <p class="c-pm"><span>Price: <b>$219,900</b></span><span>Mileage: <b>35,720</b></span></p>
-    <p class="c-d">6.6L V8, 5-speed automatic. Black over Black and Brown.</p>
-    <div class="c-a">
-      <button class="ib" type="button" data-save="3351" aria-pressed="false" aria-label="Save 2006 Hummer H1 Alpha Wagon" title="Save"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg></button>
-      <button class="ib" type="button" data-share="vehicle.html" data-title="2006 Hummer H1 Alpha Wagon" aria-label="Share 2006 Hummer H1 Alpha Wagon" title="Share"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button>
-      <a class="bx sm lt" href="vehicle.html" style="margin-left:auto"><span>Details</span><span class="sr"> of the 2006 Hummer H1 Alpha Wagon</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
-    </div>
+<li class="card lrow" data-make="Hummer" data-model="H1" data-price="219900" data-year="2006" data-miles="35720" data-text="2006 hummer h1 alpha wagon 6.6l v8, 5-speed automatic. black over black and brown. stock 3351 137ph843x6e220996">
+  <div class="lr-m">
+    <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3351.webp" alt="" width="800" height="600" decoding="async"></a>
+    <div class="lr-i"><button class="lr-b" type="button" data-save="3351" aria-pressed="false" aria-label="Save 2006 Hummer H1 Alpha Wagon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg><span class="off">Save</span><span class="on">Saved</span></button><a class="lr-b" href="mailto:?subject=2006 Hummer H1 Alpha Wagon%20at%20Gold%20Coast%20Motors" aria-label="Send 2006 Hummer H1 Alpha Wagon by email"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.4"/><path d="M2.2 4l5.8 4.6L13.8 4"/></svg><span>Send</span></a><button class="lr-b" type="button" data-share="vehicle.html" data-title="2006 Hummer H1 Alpha Wagon" aria-label="Share 2006 Hummer H1 Alpha Wagon"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg><span>Share</span></button></div>
+  </div>
+  <div class="lr-x">
+    <div class="lr-h"><h2 class="c-t"><a href="vehicle.html">2006 Hummer H1 Alpha Wagon</a></h2><p class="lr-p"><span class="sr">Price </span>$219,900</p></div>
+    <dl class="lr-f"><div><dt>Mileage</dt><dd>35,720</dd></div><div><dt>Engine</dt><dd>6.6L V8</dd></div><div><dt>Transmission</dt><dd>5-speed automatic</dd></div><div><dt>Exterior</dt><dd>Black</dd></div><div><dt>Interior</dt><dd>Black/Brown</dd></div><div><dt>Stock</dt><dd>3351</dd></div><div><dt>VIN</dt><dd>137PH843X6E220996</dd></div></dl>
+  </div>
+  <p class="lr-d">6.6L V8, 5-speed automatic. Black over Black and Brown.</p>
+  <div class="lr-a">
+    <div class="lr-l"><a class="lr-cfx" href="#" target="_blank" rel="noopener" aria-label="Carfax report for the 2006 Hummer H1 Alpha Wagon"><img src="assets/brand/carfax-showme.svg" alt="" width="301" height="105" loading="lazy"></a><a class="bx sm" href="vehicle.html"><span>HD video</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="2"/><path d="M6.7 6v4l3.4-2z" fill="currentColor" stroke="none"/></svg></i></a></div>
+    <div class="lr-r"><a class="bx sm" href="#"><span>Apply for credit</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="#"><span>Schedule test drive</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="vehicle.html#ask"><span>Contact</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm lt" href="vehicle.html"><span>View details</span><span class="sr"> of the 2006 Hummer H1 Alpha Wagon</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div>
   </div>
 </li>
-<li class="card" data-make="Porsche" data-model="911" data-price="184900" data-year="2015" data-miles="10093" data-trans="manual" data-text="2015 porsche 911 carrera gts 3.8l flat-six, 7-speed manual. gt silver metallic over black and carmine red, full-car ppf. stock 3522">
-  <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3522.webp" alt="" width="800" height="600" decoding="async"></a>
-  <div class="c-b">
-    <h2 class="c-t"><a href="vehicle.html">2015 Porsche 911 Carrera GTS</a></h2>
-    <p class="c-pm"><span>Price: <b>$184,900</b></span><span>Mileage: <b>10,093</b></span></p>
-    <p class="c-d">3.8L flat-six, 7-speed manual. GT Silver Metallic over Black and Carmine Red, full-car PPF.</p>
-    <div class="c-a">
-      <button class="ib" type="button" data-save="3522" aria-pressed="false" aria-label="Save 2015 Porsche 911 Carrera GTS" title="Save"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg></button>
-      <button class="ib" type="button" data-share="vehicle.html" data-title="2015 Porsche 911 Carrera GTS" aria-label="Share 2015 Porsche 911 Carrera GTS" title="Share"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button>
-      <a class="bx sm lt" href="vehicle.html" style="margin-left:auto"><span>Details</span><span class="sr"> of the 2015 Porsche 911 Carrera GTS</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
-    </div>
+<li class="card lrow" data-make="Porsche" data-model="911" data-price="184900" data-year="2015" data-miles="10093" data-text="2015 porsche 911 carrera gts 3.8l flat-six, 7-speed manual. gt silver metallic over black and carmine red, full-car ppf. stock 3522 wp0ab2a96fs124486">
+  <div class="lr-m">
+    <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3522.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></a>
+    <div class="lr-i"><button class="lr-b" type="button" data-save="3522" aria-pressed="false" aria-label="Save 2015 Porsche 911 Carrera GTS"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg><span class="off">Save</span><span class="on">Saved</span></button><a class="lr-b" href="mailto:?subject=2015 Porsche 911 Carrera GTS%20at%20Gold%20Coast%20Motors" aria-label="Send 2015 Porsche 911 Carrera GTS by email"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.4"/><path d="M2.2 4l5.8 4.6L13.8 4"/></svg><span>Send</span></a><button class="lr-b" type="button" data-share="vehicle.html" data-title="2015 Porsche 911 Carrera GTS" aria-label="Share 2015 Porsche 911 Carrera GTS"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg><span>Share</span></button></div>
+  </div>
+  <div class="lr-x">
+    <div class="lr-h"><h2 class="c-t"><a href="vehicle.html">2015 Porsche 911 Carrera GTS</a></h2><p class="lr-p"><span class="sr">Price </span>$184,900</p></div>
+    <dl class="lr-f"><div><dt>Mileage</dt><dd>10,093</dd></div><div><dt>Engine</dt><dd>3.8L H6</dd></div><div><dt>Transmission</dt><dd>7-speed manual</dd></div><div><dt>Exterior</dt><dd>GT Silver Metallic</dd></div><div><dt>Interior</dt><dd>Black/Carmine Red</dd></div><div><dt>Stock</dt><dd>3522</dd></div><div><dt>VIN</dt><dd>WP0AB2A96FS124486</dd></div></dl>
+  </div>
+  <p class="lr-d">3.8L flat-six, 7-speed manual. GT Silver Metallic over Black and Carmine Red, full-car PPF.</p>
+  <div class="lr-a">
+    <div class="lr-l"><a class="lr-cfx" href="https://www.carfax.com/vehiclehistory/ar20/zNivbRbkCuzhw9qy3mdN7PDDh9doq9yVja2eC0kSgJPfsQmJtb48AHLlRUpulJ-DOBX28VbO1Oh5wGxY-OMIm33YaL0otpiGFkdboTM_" target="_blank" rel="noopener" aria-label="Carfax report for the 2015 Porsche 911 Carrera GTS"><img src="assets/brand/carfax-showme.svg" alt="" width="301" height="105" loading="lazy"></a><a class="bx sm" href="vehicle.html"><span>HD video</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="2"/><path d="M6.7 6v4l3.4-2z" fill="currentColor" stroke="none"/></svg></i></a></div>
+    <div class="lr-r"><a class="bx sm" href="#"><span>Apply for credit</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="#"><span>Schedule test drive</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="vehicle.html#ask"><span>Contact</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm lt" href="vehicle.html"><span>View details</span><span class="sr"> of the 2015 Porsche 911 Carrera GTS</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div>
   </div>
 </li>
-<li class="card" data-make="Porsche" data-model="911" data-price="174900" data-year="2016" data-miles="8867" data-trans="automatic" data-text="2016 porsche 911 carrera 4 gts 3.8l h6, 7-speed automatic. gts interior package, ppf. carmine red over black. stock 3504">
-  <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3504.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></a>
-  <div class="c-b">
-    <h2 class="c-t"><a href="vehicle.html">2016 Porsche 911 Carrera 4 GTS</a></h2>
-    <p class="c-pm"><span>Price: <b>$174,900</b></span><span>Mileage: <b>8,867</b></span></p>
-    <p class="c-d">3.8L H6, 7-speed automatic. GTS Interior Package, PPF. Carmine Red over Black.</p>
-    <div class="c-a">
-      <button class="ib" type="button" data-save="3504" aria-pressed="false" aria-label="Save 2016 Porsche 911 Carrera 4 GTS" title="Save"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg></button>
-      <button class="ib" type="button" data-share="vehicle.html" data-title="2016 Porsche 911 Carrera 4 GTS" aria-label="Share 2016 Porsche 911 Carrera 4 GTS" title="Share"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button>
-      <a class="bx sm lt" href="vehicle.html" style="margin-left:auto"><span>Details</span><span class="sr"> of the 2016 Porsche 911 Carrera 4 GTS</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
-    </div>
+<li class="card lrow" data-make="Porsche" data-model="911" data-price="174900" data-year="2016" data-miles="8867" data-text="2016 porsche 911 carrera 4 gts 3.8l h6, 7-speed automatic. gts interior package, ppf. carmine red over black. stock 3504 wp0ab2a97gs122098">
+  <div class="lr-m">
+    <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3504.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></a>
+    <div class="lr-i"><button class="lr-b" type="button" data-save="3504" aria-pressed="false" aria-label="Save 2016 Porsche 911 Carrera 4 GTS"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg><span class="off">Save</span><span class="on">Saved</span></button><a class="lr-b" href="mailto:?subject=2016 Porsche 911 Carrera 4 GTS%20at%20Gold%20Coast%20Motors" aria-label="Send 2016 Porsche 911 Carrera 4 GTS by email"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.4"/><path d="M2.2 4l5.8 4.6L13.8 4"/></svg><span>Send</span></a><button class="lr-b" type="button" data-share="vehicle.html" data-title="2016 Porsche 911 Carrera 4 GTS" aria-label="Share 2016 Porsche 911 Carrera 4 GTS"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg><span>Share</span></button></div>
+  </div>
+  <div class="lr-x">
+    <div class="lr-h"><h2 class="c-t"><a href="vehicle.html">2016 Porsche 911 Carrera 4 GTS</a></h2><p class="lr-p"><span class="sr">Price </span>$174,900</p></div>
+    <dl class="lr-f"><div><dt>Mileage</dt><dd>8,867</dd></div><div><dt>Engine</dt><dd>3.8L H6</dd></div><div><dt>Transmission</dt><dd>7-speed automatic</dd></div><div><dt>Exterior</dt><dd>Carmine Red</dd></div><div><dt>Interior</dt><dd>Black</dd></div><div><dt>Stock</dt><dd>3504</dd></div><div><dt>VIN</dt><dd>WP0AB2A97GS122098</dd></div></dl>
+  </div>
+  <p class="lr-d">3.8L H6, 7-speed automatic. GTS Interior Package, PPF. Carmine Red over Black.</p>
+  <div class="lr-a">
+    <div class="lr-l"><a class="lr-cfx" href="#" target="_blank" rel="noopener" aria-label="Carfax report for the 2016 Porsche 911 Carrera 4 GTS"><img src="assets/brand/carfax-showme.svg" alt="" width="301" height="105" loading="lazy"></a><a class="bx sm" href="vehicle.html"><span>HD video</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="2"/><path d="M6.7 6v4l3.4-2z" fill="currentColor" stroke="none"/></svg></i></a></div>
+    <div class="lr-r"><a class="bx sm" href="#"><span>Apply for credit</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="#"><span>Schedule test drive</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="vehicle.html#ask"><span>Contact</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm lt" href="vehicle.html"><span>View details</span><span class="sr"> of the 2016 Porsche 911 Carrera 4 GTS</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div>
   </div>
 </li>
-<li class="card" data-make="Chevrolet" data-model="Corvette" data-price="171900" data-year="2019" data-miles="946" data-trans="automatic" data-text="2019 chevrolet corvette zr1 6.2l v8, 8-speed automatic. ztk track package. arctic white over jet black. stock 3342">
-  <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3342.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></a>
-  <div class="c-b">
-    <h2 class="c-t"><a href="vehicle.html">2019 Chevrolet Corvette ZR1</a></h2>
-    <p class="c-pm"><span>Price: <b>$171,900</b></span><span>Mileage: <b>946</b></span></p>
-    <p class="c-d">6.2L V8, 8-speed automatic. ZTK Track Package. Arctic White over Jet Black.</p>
-    <div class="c-a">
-      <button class="ib" type="button" data-save="3342" aria-pressed="false" aria-label="Save 2019 Chevrolet Corvette ZR1" title="Save"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg></button>
-      <button class="ib" type="button" data-share="vehicle.html" data-title="2019 Chevrolet Corvette ZR1" aria-label="Share 2019 Chevrolet Corvette ZR1" title="Share"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button>
-      <a class="bx sm lt" href="vehicle.html" style="margin-left:auto"><span>Details</span><span class="sr"> of the 2019 Chevrolet Corvette ZR1</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
-    </div>
+<li class="card lrow" data-make="Chevrolet" data-model="Corvette" data-price="171900" data-year="2019" data-miles="946" data-text="2019 chevrolet corvette zr1 6.2l v8, 8-speed automatic. ztk track package. arctic white over jet black. stock 3342 1g1y32d94k5801379">
+  <div class="lr-m">
+    <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3342.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></a>
+    <div class="lr-i"><button class="lr-b" type="button" data-save="3342" aria-pressed="false" aria-label="Save 2019 Chevrolet Corvette ZR1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg><span class="off">Save</span><span class="on">Saved</span></button><a class="lr-b" href="mailto:?subject=2019 Chevrolet Corvette ZR1%20at%20Gold%20Coast%20Motors" aria-label="Send 2019 Chevrolet Corvette ZR1 by email"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.4"/><path d="M2.2 4l5.8 4.6L13.8 4"/></svg><span>Send</span></a><button class="lr-b" type="button" data-share="vehicle.html" data-title="2019 Chevrolet Corvette ZR1" aria-label="Share 2019 Chevrolet Corvette ZR1"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg><span>Share</span></button></div>
+  </div>
+  <div class="lr-x">
+    <div class="lr-h"><h2 class="c-t"><a href="vehicle.html">2019 Chevrolet Corvette ZR1</a></h2><p class="lr-p"><span class="sr">Price </span>$171,900</p></div>
+    <dl class="lr-f"><div><dt>Mileage</dt><dd>946</dd></div><div><dt>Engine</dt><dd>6.2L V8</dd></div><div><dt>Transmission</dt><dd>8-speed automatic</dd></div><div><dt>Exterior</dt><dd>Arctic White</dd></div><div><dt>Interior</dt><dd>Jet Black</dd></div><div><dt>Stock</dt><dd>3342</dd></div><div><dt>VIN</dt><dd>1G1Y32D94K5801379</dd></div></dl>
+  </div>
+  <p class="lr-d">6.2L V8, 8-speed automatic. ZTK Track Package. Arctic White over Jet Black.</p>
+  <div class="lr-a">
+    <div class="lr-l"><a class="lr-cfx" href="#" target="_blank" rel="noopener" aria-label="Carfax report for the 2019 Chevrolet Corvette ZR1"><img src="assets/brand/carfax-showme.svg" alt="" width="301" height="105" loading="lazy"></a><a class="bx sm" href="vehicle.html"><span>HD video</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="2"/><path d="M6.7 6v4l3.4-2z" fill="currentColor" stroke="none"/></svg></i></a></div>
+    <div class="lr-r"><a class="bx sm" href="#"><span>Apply for credit</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="#"><span>Schedule test drive</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="vehicle.html#ask"><span>Contact</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm lt" href="vehicle.html"><span>View details</span><span class="sr"> of the 2019 Chevrolet Corvette ZR1</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div>
   </div>
 </li>
-<li class="card" data-make="Aston Martin" data-model="DBX" data-price="147900" data-year="2024" data-miles="12520" data-trans="automatic" data-text="2024 aston martin dbx 707 4.0l v8, 9-speed automatic. ceramic brakes, carbon trim. jet black over onyx black. stock 3508">
-  <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3508.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></a>
-  <div class="c-b">
-    <h2 class="c-t"><a href="vehicle.html">2024 Aston Martin DBX 707</a></h2>
-    <p class="c-pm"><span>Price: <b>$147,900</b></span><span>Mileage: <b>12,520</b></span></p>
-    <p class="c-d">4.0L V8, 9-speed automatic. Ceramic brakes, carbon trim. Jet Black over Onyx Black.</p>
-    <div class="c-a">
-      <button class="ib" type="button" data-save="3508" aria-pressed="false" aria-label="Save 2024 Aston Martin DBX 707" title="Save"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg></button>
-      <button class="ib" type="button" data-share="vehicle.html" data-title="2024 Aston Martin DBX 707" aria-label="Share 2024 Aston Martin DBX 707" title="Share"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button>
-      <a class="bx sm lt" href="vehicle.html" style="margin-left:auto"><span>Details</span><span class="sr"> of the 2024 Aston Martin DBX 707</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
-    </div>
+<li class="card lrow" data-make="Aston Martin" data-model="DBX" data-price="147900" data-year="2024" data-miles="12520" data-text="2024 aston martin dbx 707 4.0l v8, 9-speed automatic. ceramic brakes, carbon trim. jet black over onyx black. stock 3508 sd7vujbw7rtv09919">
+  <div class="lr-m">
+    <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3508.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></a>
+    <div class="lr-i"><button class="lr-b" type="button" data-save="3508" aria-pressed="false" aria-label="Save 2024 Aston Martin DBX 707"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg><span class="off">Save</span><span class="on">Saved</span></button><a class="lr-b" href="mailto:?subject=2024 Aston Martin DBX 707%20at%20Gold%20Coast%20Motors" aria-label="Send 2024 Aston Martin DBX 707 by email"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.4"/><path d="M2.2 4l5.8 4.6L13.8 4"/></svg><span>Send</span></a><button class="lr-b" type="button" data-share="vehicle.html" data-title="2024 Aston Martin DBX 707" aria-label="Share 2024 Aston Martin DBX 707"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg><span>Share</span></button></div>
+  </div>
+  <div class="lr-x">
+    <div class="lr-h"><h2 class="c-t"><a href="vehicle.html">2024 Aston Martin DBX 707</a></h2><p class="lr-p"><span class="sr">Price </span>$147,900</p></div>
+    <dl class="lr-f"><div><dt>Mileage</dt><dd>12,520</dd></div><div><dt>Engine</dt><dd>4.0L V8</dd></div><div><dt>Transmission</dt><dd>9-speed automatic</dd></div><div><dt>Exterior</dt><dd>Jet Black</dd></div><div><dt>Interior</dt><dd>Onyx Black</dd></div><div><dt>Stock</dt><dd>3508</dd></div><div><dt>VIN</dt><dd>SD7VUJBW7RTV09919</dd></div></dl>
+  </div>
+  <p class="lr-d">4.0L V8, 9-speed automatic. Ceramic brakes, carbon trim. Jet Black over Onyx Black.</p>
+  <div class="lr-a">
+    <div class="lr-l"><a class="lr-cfx" href="#" target="_blank" rel="noopener" aria-label="Carfax report for the 2024 Aston Martin DBX 707"><img src="assets/brand/carfax-showme.svg" alt="" width="301" height="105" loading="lazy"></a><a class="bx sm" href="vehicle.html"><span>HD video</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="2"/><path d="M6.7 6v4l3.4-2z" fill="currentColor" stroke="none"/></svg></i></a></div>
+    <div class="lr-r"><a class="bx sm" href="#"><span>Apply for credit</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="#"><span>Schedule test drive</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="vehicle.html#ask"><span>Contact</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm lt" href="vehicle.html"><span>View details</span><span class="sr"> of the 2024 Aston Martin DBX 707</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div>
   </div>
 </li>
-<li class="card" data-make="Porsche" data-model="911" data-price="139900" data-year="2019" data-miles="11365" data-trans="automatic" data-text="2019 porsche 911 carrera gts 3.0l h6, 7-speed automatic. carrara white metallic over black and carmine red. stock 3539">
-  <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3539.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></a>
-  <div class="c-b">
-    <h2 class="c-t"><a href="vehicle.html">2019 Porsche 911 Carrera GTS</a></h2>
-    <p class="c-pm"><span>Price: <b>$139,900</b></span><span>Mileage: <b>11,365</b></span></p>
-    <p class="c-d">3.0L H6, 7-speed automatic. Carrara White Metallic over Black and Carmine Red.</p>
-    <div class="c-a">
-      <button class="ib" type="button" data-save="3539" aria-pressed="false" aria-label="Save 2019 Porsche 911 Carrera GTS" title="Save"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg></button>
-      <button class="ib" type="button" data-share="vehicle.html" data-title="2019 Porsche 911 Carrera GTS" aria-label="Share 2019 Porsche 911 Carrera GTS" title="Share"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button>
-      <a class="bx sm lt" href="vehicle.html" style="margin-left:auto"><span>Details</span><span class="sr"> of the 2019 Porsche 911 Carrera GTS</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
-    </div>
+<li class="card lrow" data-make="Porsche" data-model="911" data-price="139900" data-year="2019" data-miles="11365" data-text="2019 porsche 911 carrera gts 3.0l h6, 7-speed automatic. carrara white metallic over black and carmine red. stock 3539 wp0ab2a93ks115738">
+  <div class="lr-m">
+    <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3539.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></a>
+    <div class="lr-i"><button class="lr-b" type="button" data-save="3539" aria-pressed="false" aria-label="Save 2019 Porsche 911 Carrera GTS"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg><span class="off">Save</span><span class="on">Saved</span></button><a class="lr-b" href="mailto:?subject=2019 Porsche 911 Carrera GTS%20at%20Gold%20Coast%20Motors" aria-label="Send 2019 Porsche 911 Carrera GTS by email"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.4"/><path d="M2.2 4l5.8 4.6L13.8 4"/></svg><span>Send</span></a><button class="lr-b" type="button" data-share="vehicle.html" data-title="2019 Porsche 911 Carrera GTS" aria-label="Share 2019 Porsche 911 Carrera GTS"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg><span>Share</span></button></div>
+  </div>
+  <div class="lr-x">
+    <div class="lr-h"><h2 class="c-t"><a href="vehicle.html">2019 Porsche 911 Carrera GTS</a></h2><p class="lr-p"><span class="sr">Price </span>$139,900</p></div>
+    <dl class="lr-f"><div><dt>Mileage</dt><dd>11,365</dd></div><div><dt>Engine</dt><dd>3.0L H6</dd></div><div><dt>Transmission</dt><dd>7-speed automatic</dd></div><div><dt>Exterior</dt><dd>Carrara White Metallic</dd></div><div><dt>Interior</dt><dd>Leather/Alcantara</dd></div><div><dt>Stock</dt><dd>3539</dd></div><div><dt>VIN</dt><dd>WP0AB2A93KS115738</dd></div></dl>
+  </div>
+  <p class="lr-d">3.0L H6, 7-speed automatic. Carrara White Metallic over Black and Carmine Red.</p>
+  <div class="lr-a">
+    <div class="lr-l"><a class="lr-cfx" href="#" target="_blank" rel="noopener" aria-label="Carfax report for the 2019 Porsche 911 Carrera GTS"><img src="assets/brand/carfax-showme.svg" alt="" width="301" height="105" loading="lazy"></a><a class="bx sm" href="vehicle.html"><span>HD video</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="2"/><path d="M6.7 6v4l3.4-2z" fill="currentColor" stroke="none"/></svg></i></a></div>
+    <div class="lr-r"><a class="bx sm" href="#"><span>Apply for credit</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="#"><span>Schedule test drive</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="vehicle.html#ask"><span>Contact</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm lt" href="vehicle.html"><span>View details</span><span class="sr"> of the 2019 Porsche 911 Carrera GTS</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div>
   </div>
 </li>
-<li class="card" data-make="Porsche" data-model="911" data-price="129900" data-year="2015" data-miles="12259" data-trans="automatic" data-text="2015 porsche 911 carrera 4s 3.8l h6, 7-speed automatic. pasm. sapphire blue metallic over black. stock 3507">
-  <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3507.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></a>
-  <div class="c-b">
-    <h2 class="c-t"><a href="vehicle.html">2015 Porsche 911 Carrera 4S</a></h2>
-    <p class="c-pm"><span>Price: <b>$129,900</b></span><span>Mileage: <b>12,259</b></span></p>
-    <p class="c-d">3.8L H6, 7-speed automatic. PASM. Sapphire Blue Metallic over Black.</p>
-    <div class="c-a">
-      <button class="ib" type="button" data-save="3507" aria-pressed="false" aria-label="Save 2015 Porsche 911 Carrera 4S" title="Save"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg></button>
-      <button class="ib" type="button" data-share="vehicle.html" data-title="2015 Porsche 911 Carrera 4S" aria-label="Share 2015 Porsche 911 Carrera 4S" title="Share"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button>
-      <a class="bx sm lt" href="vehicle.html" style="margin-left:auto"><span>Details</span><span class="sr"> of the 2015 Porsche 911 Carrera 4S</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
-    </div>
+<li class="card lrow" data-make="Porsche" data-model="911" data-price="129900" data-year="2015" data-miles="12259" data-text="2015 porsche 911 carrera 4s 3.8l h6, 7-speed automatic. pasm. sapphire blue metallic over black. stock 3507 wp0ab2a95fs124396">
+  <div class="lr-m">
+    <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3507.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></a>
+    <div class="lr-i"><button class="lr-b" type="button" data-save="3507" aria-pressed="false" aria-label="Save 2015 Porsche 911 Carrera 4S"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg><span class="off">Save</span><span class="on">Saved</span></button><a class="lr-b" href="mailto:?subject=2015 Porsche 911 Carrera 4S%20at%20Gold%20Coast%20Motors" aria-label="Send 2015 Porsche 911 Carrera 4S by email"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.4"/><path d="M2.2 4l5.8 4.6L13.8 4"/></svg><span>Send</span></a><button class="lr-b" type="button" data-share="vehicle.html" data-title="2015 Porsche 911 Carrera 4S" aria-label="Share 2015 Porsche 911 Carrera 4S"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg><span>Share</span></button></div>
+  </div>
+  <div class="lr-x">
+    <div class="lr-h"><h2 class="c-t"><a href="vehicle.html">2015 Porsche 911 Carrera 4S</a></h2><p class="lr-p"><span class="sr">Price </span>$129,900</p></div>
+    <dl class="lr-f"><div><dt>Mileage</dt><dd>12,259</dd></div><div><dt>Engine</dt><dd>3.8L H6</dd></div><div><dt>Transmission</dt><dd>7-speed automatic</dd></div><div><dt>Exterior</dt><dd>Sapphire Blue Metallic</dd></div><div><dt>Interior</dt><dd>Black</dd></div><div><dt>Stock</dt><dd>3507</dd></div><div><dt>VIN</dt><dd>WP0AB2A95FS124396</dd></div></dl>
+  </div>
+  <p class="lr-d">3.8L H6, 7-speed automatic. PASM. Sapphire Blue Metallic over Black.</p>
+  <div class="lr-a">
+    <div class="lr-l"><a class="lr-cfx" href="#" target="_blank" rel="noopener" aria-label="Carfax report for the 2015 Porsche 911 Carrera 4S"><img src="assets/brand/carfax-showme.svg" alt="" width="301" height="105" loading="lazy"></a><a class="bx sm" href="vehicle.html"><span>HD video</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="2"/><path d="M6.7 6v4l3.4-2z" fill="currentColor" stroke="none"/></svg></i></a></div>
+    <div class="lr-r"><a class="bx sm" href="#"><span>Apply for credit</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="#"><span>Schedule test drive</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="vehicle.html#ask"><span>Contact</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm lt" href="vehicle.html"><span>View details</span><span class="sr"> of the 2015 Porsche 911 Carrera 4S</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div>
   </div>
 </li>
-<li class="card" data-make="Porsche" data-model="911" data-price="124900" data-year="2019" data-miles="31640" data-trans="automatic" data-text="2019 porsche 911 gts coupe 3.0l h6, 7-speed automatic. sport exhaust, carbon package, ppf. white over black. stock 3536">
-  <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3536.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></a>
-  <div class="c-b">
-    <h2 class="c-t"><a href="vehicle.html">2019 Porsche 911 GTS Coupe</a></h2>
-    <p class="c-pm"><span>Price: <b>$124,900</b></span><span>Mileage: <b>31,640</b></span></p>
-    <p class="c-d">3.0L H6, 7-speed automatic. Sport exhaust, Carbon Package, PPF. White over Black.</p>
-    <div class="c-a">
-      <button class="ib" type="button" data-save="3536" aria-pressed="false" aria-label="Save 2019 Porsche 911 GTS Coupe" title="Save"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg></button>
-      <button class="ib" type="button" data-share="vehicle.html" data-title="2019 Porsche 911 GTS Coupe" aria-label="Share 2019 Porsche 911 GTS Coupe" title="Share"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button>
-      <a class="bx sm lt" href="vehicle.html" style="margin-left:auto"><span>Details</span><span class="sr"> of the 2019 Porsche 911 GTS Coupe</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
-    </div>
+<li class="card lrow" data-make="Porsche" data-model="911" data-price="124900" data-year="2019" data-miles="31640" data-text="2019 porsche 911 gts coupe 3.0l h6, 7-speed automatic. sport exhaust, carbon package, ppf. white over black. stock 3536 wp0ab2a93ks115514">
+  <div class="lr-m">
+    <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3536.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></a>
+    <div class="lr-i"><button class="lr-b" type="button" data-save="3536" aria-pressed="false" aria-label="Save 2019 Porsche 911 GTS Coupe"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg><span class="off">Save</span><span class="on">Saved</span></button><a class="lr-b" href="mailto:?subject=2019 Porsche 911 GTS Coupe%20at%20Gold%20Coast%20Motors" aria-label="Send 2019 Porsche 911 GTS Coupe by email"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.4"/><path d="M2.2 4l5.8 4.6L13.8 4"/></svg><span>Send</span></a><button class="lr-b" type="button" data-share="vehicle.html" data-title="2019 Porsche 911 GTS Coupe" aria-label="Share 2019 Porsche 911 GTS Coupe"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg><span>Share</span></button></div>
+  </div>
+  <div class="lr-x">
+    <div class="lr-h"><h2 class="c-t"><a href="vehicle.html">2019 Porsche 911 GTS Coupe</a></h2><p class="lr-p"><span class="sr">Price </span>$124,900</p></div>
+    <dl class="lr-f"><div><dt>Mileage</dt><dd>31,640</dd></div><div><dt>Engine</dt><dd>3.0L H6</dd></div><div><dt>Transmission</dt><dd>7-speed automatic</dd></div><div><dt>Exterior</dt><dd>White</dd></div><div><dt>Interior</dt><dd>Black</dd></div><div><dt>Stock</dt><dd>3536</dd></div><div><dt>VIN</dt><dd>WP0AB2A93KS115514</dd></div></dl>
+  </div>
+  <p class="lr-d">3.0L H6, 7-speed automatic. Sport exhaust, Carbon Package, PPF. White over Black.</p>
+  <div class="lr-a">
+    <div class="lr-l"><a class="lr-cfx" href="#" target="_blank" rel="noopener" aria-label="Carfax report for the 2019 Porsche 911 GTS Coupe"><img src="assets/brand/carfax-showme.svg" alt="" width="301" height="105" loading="lazy"></a><a class="bx sm" href="vehicle.html"><span>HD video</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="2"/><path d="M6.7 6v4l3.4-2z" fill="currentColor" stroke="none"/></svg></i></a></div>
+    <div class="lr-r"><a class="bx sm" href="#"><span>Apply for credit</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="#"><span>Schedule test drive</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="vehicle.html#ask"><span>Contact</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm lt" href="vehicle.html"><span>View details</span><span class="sr"> of the 2019 Porsche 911 GTS Coupe</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div>
   </div>
 </li>
-<li class="card" data-make="Chevrolet" data-model="Corvette" data-price="122900" data-year="2024" data-miles="5677" data-trans="automatic" data-text="2024 chevrolet corvette z06 3lz 5.5l v8, 8-speed dual-clutch. z07 performance package, carbon aero package. black over jet black. stock 3460">
-  <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3460.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></a>
-  <div class="c-b">
-    <h2 class="c-t"><a href="vehicle.html">2024 Chevrolet Corvette Z06 3LZ</a></h2>
-    <p class="c-pm"><span>Price: <b>$122,900</b></span><span>Mileage: <b>5,677</b></span></p>
-    <p class="c-d">5.5L V8, 8-speed dual-clutch. Z07 Performance Package, Carbon Aero Package. Black over Jet Black.</p>
-    <div class="c-a">
-      <button class="ib" type="button" data-save="3460" aria-pressed="false" aria-label="Save 2024 Chevrolet Corvette Z06 3LZ" title="Save"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg></button>
-      <button class="ib" type="button" data-share="vehicle.html" data-title="2024 Chevrolet Corvette Z06 3LZ" aria-label="Share 2024 Chevrolet Corvette Z06 3LZ" title="Share"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button>
-      <a class="bx sm lt" href="vehicle.html" style="margin-left:auto"><span>Details</span><span class="sr"> of the 2024 Chevrolet Corvette Z06 3LZ</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
-    </div>
+<li class="card lrow" data-make="Chevrolet" data-model="Corvette" data-price="122900" data-year="2024" data-miles="5677" data-text="2024 chevrolet corvette z06 3lz 5.5l v8, 8-speed dual-clutch. z07 performance package, carbon aero package. black over jet black. stock 3460 1g1yf2d34r5604967">
+  <div class="lr-m">
+    <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3460.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></a>
+    <div class="lr-i"><button class="lr-b" type="button" data-save="3460" aria-pressed="false" aria-label="Save 2024 Chevrolet Corvette Z06 3LZ"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg><span class="off">Save</span><span class="on">Saved</span></button><a class="lr-b" href="mailto:?subject=2024 Chevrolet Corvette Z06 3LZ%20at%20Gold%20Coast%20Motors" aria-label="Send 2024 Chevrolet Corvette Z06 3LZ by email"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.4"/><path d="M2.2 4l5.8 4.6L13.8 4"/></svg><span>Send</span></a><button class="lr-b" type="button" data-share="vehicle.html" data-title="2024 Chevrolet Corvette Z06 3LZ" aria-label="Share 2024 Chevrolet Corvette Z06 3LZ"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg><span>Share</span></button></div>
+  </div>
+  <div class="lr-x">
+    <div class="lr-h"><h2 class="c-t"><a href="vehicle.html">2024 Chevrolet Corvette Z06 3LZ</a></h2><p class="lr-p"><span class="sr">Price </span>$122,900</p></div>
+    <dl class="lr-f"><div><dt>Mileage</dt><dd>5,677</dd></div><div><dt>Engine</dt><dd>5.5L V8</dd></div><div><dt>Transmission</dt><dd>8-speed dual-clutch</dd></div><div><dt>Exterior</dt><dd>Black</dd></div><div><dt>Interior</dt><dd>Jet Black</dd></div><div><dt>Stock</dt><dd>3460</dd></div><div><dt>VIN</dt><dd>1G1YF2D34R5604967</dd></div></dl>
+  </div>
+  <p class="lr-d">5.5L V8, 8-speed dual-clutch. Z07 Performance Package, Carbon Aero Package. Black over Jet Black.</p>
+  <div class="lr-a">
+    <div class="lr-l"><a class="lr-cfx" href="#" target="_blank" rel="noopener" aria-label="Carfax report for the 2024 Chevrolet Corvette Z06 3LZ"><img src="assets/brand/carfax-showme.svg" alt="" width="301" height="105" loading="lazy"></a><a class="bx sm" href="vehicle.html"><span>HD video</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="2"/><path d="M6.7 6v4l3.4-2z" fill="currentColor" stroke="none"/></svg></i></a></div>
+    <div class="lr-r"><a class="bx sm" href="#"><span>Apply for credit</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="#"><span>Schedule test drive</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="vehicle.html#ask"><span>Contact</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm lt" href="vehicle.html"><span>View details</span><span class="sr"> of the 2024 Chevrolet Corvette Z06 3LZ</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div>
   </div>
 </li>
-<li class="card" data-make="Porsche" data-model="718" data-price="119900" data-year="2020" data-miles="20325" data-trans="manual" data-text="2020 porsche 718 spyder 4.0l h6, 6-speed manual. one owner. white over black. stock 3513">
-  <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3513.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></a>
-  <div class="c-b">
-    <h2 class="c-t"><a href="vehicle.html">2020 Porsche 718 Spyder</a></h2>
-    <p class="c-pm"><span>Price: <b>$119,900</b></span><span>Mileage: <b>20,325</b></span></p>
-    <p class="c-d">4.0L H6, 6-speed manual. One owner. White over Black.</p>
-    <div class="c-a">
-      <button class="ib" type="button" data-save="3513" aria-pressed="false" aria-label="Save 2020 Porsche 718 Spyder" title="Save"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg></button>
-      <button class="ib" type="button" data-share="vehicle.html" data-title="2020 Porsche 718 Spyder" aria-label="Share 2020 Porsche 718 Spyder" title="Share"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button>
-      <a class="bx sm lt" href="vehicle.html" style="margin-left:auto"><span>Details</span><span class="sr"> of the 2020 Porsche 718 Spyder</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
-    </div>
+<li class="card lrow" data-make="Porsche" data-model="718" data-price="119900" data-year="2020" data-miles="20325" data-text="2020 porsche 718 spyder 4.0l h6, 6-speed manual. one owner. white over black. stock 3513 wp0cc2a81ls240543">
+  <div class="lr-m">
+    <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3513.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></a>
+    <div class="lr-i"><button class="lr-b" type="button" data-save="3513" aria-pressed="false" aria-label="Save 2020 Porsche 718 Spyder"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg><span class="off">Save</span><span class="on">Saved</span></button><a class="lr-b" href="mailto:?subject=2020 Porsche 718 Spyder%20at%20Gold%20Coast%20Motors" aria-label="Send 2020 Porsche 718 Spyder by email"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.4"/><path d="M2.2 4l5.8 4.6L13.8 4"/></svg><span>Send</span></a><button class="lr-b" type="button" data-share="vehicle.html" data-title="2020 Porsche 718 Spyder" aria-label="Share 2020 Porsche 718 Spyder"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg><span>Share</span></button></div>
+  </div>
+  <div class="lr-x">
+    <div class="lr-h"><h2 class="c-t"><a href="vehicle.html">2020 Porsche 718 Spyder</a></h2><p class="lr-p"><span class="sr">Price </span>$119,900</p></div>
+    <dl class="lr-f"><div><dt>Mileage</dt><dd>20,325</dd></div><div><dt>Engine</dt><dd>4.0L H6</dd></div><div><dt>Transmission</dt><dd>6-speed manual</dd></div><div><dt>Exterior</dt><dd>White</dd></div><div><dt>Interior</dt><dd>Black</dd></div><div><dt>Stock</dt><dd>3513</dd></div><div><dt>VIN</dt><dd>WP0CC2A81LS240543</dd></div></dl>
+  </div>
+  <p class="lr-d">4.0L H6, 6-speed manual. One owner. White over Black.</p>
+  <div class="lr-a">
+    <div class="lr-l"><a class="lr-cfx" href="#" target="_blank" rel="noopener" aria-label="Carfax report for the 2020 Porsche 718 Spyder"><img src="assets/brand/carfax-showme.svg" alt="" width="301" height="105" loading="lazy"></a><a class="bx sm" href="vehicle.html"><span>HD video</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="2"/><path d="M6.7 6v4l3.4-2z" fill="currentColor" stroke="none"/></svg></i></a></div>
+    <div class="lr-r"><a class="bx sm" href="#"><span>Apply for credit</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="#"><span>Schedule test drive</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="vehicle.html#ask"><span>Contact</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm lt" href="vehicle.html"><span>View details</span><span class="sr"> of the 2020 Porsche 718 Spyder</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div>
   </div>
 </li>
-<li class="card" data-make="Dodge" data-model="Challenger" data-price="118900" data-year="2023" data-miles="1434" data-trans="automatic" data-text="2023 dodge challenger demon 170 6.2l supercharged v8, automatic. lightweight edition, ppf. plum crazy pearlcoat over black. stock 3509">
-  <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3509.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></a>
-  <div class="c-b">
-    <h2 class="c-t"><a href="vehicle.html">2023 Dodge Challenger Demon 170</a></h2>
-    <p class="c-pm"><span>Price: <b>$118,900</b></span><span>Mileage: <b>1,434</b></span></p>
-    <p class="c-d">6.2L supercharged V8, automatic. Lightweight Edition, PPF. Plum Crazy Pearlcoat over Black.</p>
-    <div class="c-a">
-      <button class="ib" type="button" data-save="3509" aria-pressed="false" aria-label="Save 2023 Dodge Challenger Demon 170" title="Save"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg></button>
-      <button class="ib" type="button" data-share="vehicle.html" data-title="2023 Dodge Challenger Demon 170" aria-label="Share 2023 Dodge Challenger Demon 170" title="Share"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg></button>
-      <a class="bx sm lt" href="vehicle.html" style="margin-left:auto"><span>Details</span><span class="sr"> of the 2023 Dodge Challenger Demon 170</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
-    </div>
+<li class="card lrow" data-make="Dodge" data-model="Challenger" data-price="118900" data-year="2023" data-miles="1434" data-text="2023 dodge challenger demon 170 6.2l supercharged v8, automatic. lightweight edition, ppf. plum crazy pearlcoat over black. stock 3509 2c3cdzl9xph100598">
+  <div class="lr-m">
+    <a class="c-img" href="vehicle.html" tabindex="-1" aria-hidden="true"><img src="assets/stock/3509.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></a>
+    <div class="lr-i"><button class="lr-b" type="button" data-save="3509" aria-pressed="false" aria-label="Save 2023 Dodge Challenger Demon 170"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11L8 10.6 4 13.5z"/></svg><span class="off">Save</span><span class="on">Saved</span></button><a class="lr-b" href="mailto:?subject=2023 Dodge Challenger Demon 170%20at%20Gold%20Coast%20Motors" aria-label="Send 2023 Dodge Challenger Demon 170 by email"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.4"/><path d="M2.2 4l5.8 4.6L13.8 4"/></svg><span>Send</span></a><button class="lr-b" type="button" data-share="vehicle.html" data-title="2023 Dodge Challenger Demon 170" aria-label="Share 2023 Dodge Challenger Demon 170"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7"/></svg><span>Share</span></button></div>
+  </div>
+  <div class="lr-x">
+    <div class="lr-h"><h2 class="c-t"><a href="vehicle.html">2023 Dodge Challenger Demon 170</a></h2><p class="lr-p"><span class="sr">Price </span>$118,900</p></div>
+    <dl class="lr-f"><div><dt>Mileage</dt><dd>1,434</dd></div><div><dt>Engine</dt><dd>6.2L V8</dd></div><div><dt>Transmission</dt><dd>8-speed automatic</dd></div><div><dt>Exterior</dt><dd>Plum Crazy Pearlcoat</dd></div><div><dt>Interior</dt><dd>Black</dd></div><div><dt>Stock</dt><dd>3509</dd></div><div><dt>VIN</dt><dd>2C3CDZL9XPH100598</dd></div></dl>
+  </div>
+  <p class="lr-d">6.2L supercharged V8, automatic. Lightweight Edition, PPF. Plum Crazy Pearlcoat over Black.</p>
+  <div class="lr-a">
+    <div class="lr-l"><a class="lr-cfx" href="#" target="_blank" rel="noopener" aria-label="Carfax report for the 2023 Dodge Challenger Demon 170"><img src="assets/brand/carfax-showme.svg" alt="" width="301" height="105" loading="lazy"></a><a class="bx sm" href="vehicle.html"><span>HD video</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="2"/><path d="M6.7 6v4l3.4-2z" fill="currentColor" stroke="none"/></svg></i></a></div>
+    <div class="lr-r"><a class="bx sm" href="#"><span>Apply for credit</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="#"><span>Schedule test drive</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm" href="vehicle.html#ask"><span>Contact</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="bx sm lt" href="vehicle.html"><span>View details</span><span class="sr"> of the 2023 Dodge Challenger Demon 170</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div>
   </div>
 </li>
   </ul>
