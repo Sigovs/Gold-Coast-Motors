@@ -162,26 +162,139 @@
     }
   }
 
-  /* ---------- vehicle page: enquiry ---------- */
-  const ask = $('#ask-f');
-  if (ask) {
+  /* ---------- forms: enquiry, contact, services, sell ---------- */
+  $$('form.gf').forEach(form => {
+    const el = form.elements, done = $('.of-done', form.parentNode);
     const fmtTel = v => { const d = v.replace(/\D/g, '').slice(0, 10); return d.length > 6 ? `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}` : d.length > 3 ? `${d.slice(0, 3)}-${d.slice(3)}` : d; };
-    ask.elements.phone.addEventListener('input', e => { e.target.value = fmtTel(e.target.value); });
-    const bad = (el, msg) => { const f = el.closest('.f'); f.classList.toggle('bad', !!msg); el.setAttribute('aria-invalid', msg ? 'true' : 'false'); $('.err', f).textContent = msg || ''; return !msg; };
-    ask.addEventListener('submit', e => {
+    const fmtMi = v => { const d = v.replace(/\D/g, '').slice(0, 7); return d ? Number(d).toLocaleString('en-US') : ''; };
+    el.phone.addEventListener('input', e => { e.target.value = fmtTel(e.target.value); });
+    if (el.mileage) el.mileage.addEventListener('input', e => { e.target.value = fmtMi(e.target.value); });
+    /* the homepage form hands over year / make / model / mileage in the address */
+    if (form.hasAttribute('data-prefill')) { const q = new URLSearchParams(location.search); ['year', 'make', 'model', 'mileage'].forEach(k => { if (q.get(k) && el[k]) el[k].value = k === 'mileage' ? fmtMi(q.get(k)) : q.get(k); }); }
+    const bad = (i, msg) => { const f = i.closest('.f'); f.classList.toggle('bad', !!msg); i.setAttribute('aria-invalid', msg ? 'true' : 'false'); $('.err', f).textContent = msg || ''; return !msg; };
+    form.addEventListener('submit', e => {
       e.preventDefault();
-      const { name, email, phone } = ask.elements;
-      const okN = bad(name, name.value.trim() ? '' : 'Please tell us your name.');
-      const hasE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()), hasP = phone.value.replace(/\D/g, '').length === 10;
-      const okE = bad(email, email.value.trim() && !hasE ? 'This email address looks incomplete.' : !hasE && !hasP ? 'Add an email or a phone number so we can reply.' : '');
-      const okP = bad(phone, phone.value.trim() && !hasP ? 'Please enter all ten digits.' : '');
-      if (!(okN && okE && okP)) { $('[aria-invalid=true]', ask).focus(); return; }
-      const done = $('#ask-done'); $('[data-name]', done).textContent = name.value.trim().split(/\s+/)[0];
+      let ok = true;
+      $$('[data-req]', form).forEach(i => { ok = bad(i, i.value.trim() ? '' : i.dataset.req) && ok; });
+      ok = bad(el.name, el.name.value.trim() ? '' : 'Please tell us your name.') && ok;
+      const hasE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.email.value.trim()), hasP = el.phone.value.replace(/\D/g, '').length === 10;
+      ok = bad(el.email, el.email.value.trim() && !hasE ? 'This email address looks incomplete.' : !hasE && !hasP ? 'Add an email or a phone number so we can reply.' : '') && ok;
+      ok = bad(el.phone, el.phone.value.trim() && !hasP ? 'Please enter all ten digits.' : '') && ok;
+      if (!ok) { $('[aria-invalid=true]', form).focus(); return; }
+      $('[data-name]', done).textContent = el.name.value.trim().split(/\s+/)[0];
       /* the panel keeps the form's height, so nothing below it jumps */
-      ask.parentNode.style.minHeight = ask.parentNode.offsetHeight + 'px';
-      ask.hidden = true; done.hidden = false; done.focus();
+      form.parentNode.style.minHeight = form.parentNode.offsetHeight + 'px';
+      form.hidden = true; done.hidden = false; done.focus();
     });
-    $$('input', ask).forEach(el => el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') bad(el, ''); }));
+    $$('input,select', form).forEach(i => i.addEventListener('input', () => { if (i.getAttribute('aria-invalid') === 'true') bad(i, ''); }));
+  });
+
+  /* ---------- long forms: finance application, sell your car ---------- */
+  const fa = $('#fa-form');
+  if (fa) {
+    const vs0 = fa.elements.v_stock;
+    const sets = $$('.fs', fa), railA = $$('.rail ol a'), done = $('.rail [data-done]'), total = $('.rail [data-total]'), bar = $('.rail-bar i'), railE = $('.rail-e'), sum = $('[data-sum]');
+    const digits = v => v.replace(/\D/g, '');
+    const FMT = {
+      phone: v => { const d = digits(v).slice(0, 10); return d.length > 6 ? `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}` : d.length > 3 ? `${d.slice(0, 3)}-${d.slice(3)}` : d; },
+      ssn: v => { const d = digits(v).slice(0, 9); return d.length > 5 ? `${d.slice(0, 3)}-${d.slice(3, 5)}-${d.slice(5)}` : d.length > 3 ? `${d.slice(0, 3)}-${d.slice(3)}` : d; },
+      zip: v => digits(v).slice(0, 5),
+      money: v => { const d = digits(v).slice(0, 9); return d ? Number(d).toLocaleString('en-US') : ''; },
+      miles: v => { const d = digits(v).slice(0, 7); return d ? Number(d).toLocaleString('en-US') : ''; },
+      vin: v => v.toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g, '').slice(0, 17)
+    };
+    const BAD = {
+      email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'This email address looks incomplete.',
+      phone: v => digits(v).length === 10 ? '' : 'Please enter all ten digits.',
+      ssn: v => digits(v).length === 9 ? '' : 'Please enter all nine digits.',
+      zip: v => digits(v).length === 5 ? '' : 'Please enter a five-digit ZIP.',
+      vin: v => v.length === 17 ? '' : 'A VIN has 17 characters.'
+    };
+    const live = el => !el.disabled && el.offsetParent !== null;
+    const val = el => el.type === 'checkbox' ? (el.checked ? '1' : '') : el.value.trim();
+    const named = el => { const w = el.closest('.f'), s = w && w.querySelector(':scope > span'); return s ? s.childNodes[0].textContent.trim() : 'This field'; };
+    const problem = el => { const v = val(el); if (!v) return el.hasAttribute('data-r') ? (el.type === 'checkbox' ? 'Please tick the box to continue.' : `${named(el)} is required.`) : ''; const k = el.dataset.k; return BAD[k] ? BAD[k](v) : ''; };
+    const wrap = el => el.closest('.f, .ck');
+    const show = (el, msg) => { const w = wrap(el); if (!w) return; w.classList.toggle('bad', !!msg); el.setAttribute('aria-invalid', msg ? 'true' : 'false'); const e = $('.err', w); if (e) e.textContent = msg || ''; };
+    /* blocks that open on an answer: data-when="name<2" | "name=on" | "name=off" */
+    const whens = $$('[data-when]', fa);
+    const cond = () => whens.forEach(b => {
+      const m = b.dataset.when.match(/^([\w]+)(<|=)(.+)$/), el = fa.elements[m[1]];
+      let on = false;
+      if (m[2] === '<') on = el.value !== '' && Number(el.value) < Number(m[3]);
+      else on = m[3] === 'on' ? el.checked : !el.checked;
+      const parentOff = b.parentElement.closest('[data-when][hidden]');
+      b.hidden = !on;
+      $$('input,select,textarea', b).forEach(i => { i.disabled = !on || !!parentOff; });
+    });
+    const tally = () => {
+      let d = 0, t = 0;
+      sets.forEach((s, i) => {
+        const req = $$('[data-r]', s).filter(live), ok = req.filter(el => !problem(el)).length, a = railA[i];
+        d += ok; t += req.length;
+        const bad = $$('[aria-invalid=true]', s).filter(live).length;
+        a.classList.toggle('done', req.length > 0 && ok === req.length); a.classList.toggle('bad', bad > 0);
+        $('b', a).textContent = bad ? `${bad} to fix` : !req.length ? 'Optional' : ok === req.length ? 'Complete' : `${ok} / ${req.length}`;
+      });
+      done.textContent = d; total.textContent = t; bar.style.width = t ? `${Math.round(d / t * 100)}%` : '0';
+      const veh = $('[data-veh]'); if (veh && vs) { const o = vs.selectedOptions[0], t = o && o.value ? o.textContent.split(' · ')[0] : ''; veh.textContent = t ? `For the ${t}` : veh.dataset.empty; veh.classList.toggle('empty', !t); }
+      if (sum) { const f = fa.elements, parts = [f.year.value, f.make.value.trim(), f.model.value.trim()].filter(Boolean).join(' '), mi = f.mileage.value.trim(); const txt = [parts, mi ? `${mi} mi` : ''].filter(Boolean).join(' · '); sum.textContent = txt || sum.dataset.empty; sum.classList.toggle('empty', !txt); }
+    };
+    /* the vehicle list follows the chosen make; ?stock= picks the car the visitor came from */
+    const vm = fa.elements.v_make, vs = fa.elements.v_stock;
+    if (vm && vs) {
+      const opts = $$('option[data-make]', vs);
+      const narrow = () => { opts.forEach(o => { o.hidden = o.disabled = !!vm.value && o.dataset.make !== vm.value; }); if (vs.selectedOptions[0] && vs.selectedOptions[0].disabled) vs.value = ''; };
+      vm.addEventListener('input', narrow);
+      vs.addEventListener('input', () => { const o = vs.selectedOptions[0]; if (o && o.dataset.make) { vm.value = o.dataset.make; narrow(); } });
+      const st = new URLSearchParams(location.search).get('stock'); if (st && opts.some(o => o.value === st)) { vs.value = st; vm.value = vs.selectedOptions[0].dataset.make; narrow(); }
+    }
+    if (fa.hasAttribute('data-prefill')) { const q = new URLSearchParams(location.search); ['year', 'make', 'model', 'mileage'].forEach(k => { if (q.get(k) && fa.elements[k]) fa.elements[k].value = k === 'mileage' ? FMT.miles(q.get(k)) : q.get(k); }); }
+    const files = $('[data-files]'), drop = $('.drop');
+    if (drop) { const inp = $('input', drop), empty = files.textContent; inp.addEventListener('change', () => { const n = inp.files.length; files.textContent = n ? `${n} ${n === 1 ? 'photograph' : 'photographs'} selected` : empty; }); ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, () => drop.classList.add('over'))); ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, () => drop.classList.remove('over'))); }
+    fa.addEventListener('input', e => {
+      const el = e.target, k = el.dataset && el.dataset.k;
+      if (FMT[k]) el.value = FMT[k](el.value);
+      if (el.type === 'date') el.classList.toggle('has', !!el.value);
+      if (el.getAttribute('aria-invalid') === 'true') show(el, problem(el));
+      cond(); tally();
+    });
+    fa.addEventListener('focusout', e => { const el = e.target; if (el.matches && el.matches('input,select') && val(el)) { show(el, problem(el)); tally(); } });
+    fa.addEventListener('submit', e => {
+      e.preventDefault();
+      const all = $$('input,select,textarea', fa).filter(live), wrong = all.filter(el => { const p = problem(el); show(el, p); return p; });
+      tally();
+      if (wrong.length) { railE.hidden = false; railE.textContent = `${wrong.length} ${wrong.length === 1 ? 'field needs' : 'fields need'} attention.`; wrong[0].focus(); return; }
+      const box = $('#' + fa.dataset.done), f = fa.elements, nm = (f.a_first || f.first).value.trim();
+      $('[data-name]', box).textContent = nm; fa.hidden = true; $('.rail').hidden = true; box.hidden = false;
+      const y = box.getBoundingClientRect().top + scrollY - 120; if (lenis) lenis.scrollTo(y, { immediate: still }); else scrollTo(0, y);
+      box.focus({ preventScroll: true });
+    });
+    /* the panel marks the section in view: the last one whose top has passed the upper third of the window */
+    let spyT = 0;
+    const spy = () => { let k = 0; sets.forEach((st, i) => { if (st.getBoundingClientRect().top < innerHeight * .38) k = i; }); railA.forEach((a, i) => a.setAttribute('aria-current', i === k)); };
+    addEventListener('scroll', () => { cancelAnimationFrame(spyT); spyT = requestAnimationFrame(spy); }, { passive: true });
+    spy();
+    cond(); tally();
+  }
+
+  /* contact: open or closed right now, by the showroom's own clock (America/Chicago) */
+  const openEl = $('[data-open]');
+  if (openEl) {
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+      const get = t => parts.find(p => p.type === t).value;
+      const day = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(get('weekday')), mins = (Number(get('hour')) % 24) * 60 + Number(get('minute'));
+      const H = [[600, 1080], [600, 1080], [600, 1080], [600, 1080], [600, 1080], [600, 1020], null], NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      const clock = m => { const h = Math.floor(m / 60), mm = m % 60; return `${h % 12 || 12}${mm ? ':' + String(mm).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`; };
+      const today = H[day], isOpen = !!today && mins >= today[0] && mins < today[1];
+      let txt;
+      if (isOpen) txt = `Open now until ${clock(today[1])}`;
+      else if (today && mins < today[0]) txt = `Closed now, opens today at ${clock(today[0])}`;
+      else { let k = (day + 1) % 7; while (!H[k]) k = (k + 1) % 7; txt = `Closed now, opens ${k === (day + 1) % 7 ? 'tomorrow' : NAMES[k]} at ${clock(H[k][0])}`; }
+      $('span', openEl).textContent = txt; openEl.classList.toggle('on', isOpen); openEl.hidden = false;
+      const row = $(`.ct-hrs [data-day="${day}"]`); if (row) row.classList.add('today');
+    } catch (e) {}
   }
 
   /* footer map, as on the homepage */
