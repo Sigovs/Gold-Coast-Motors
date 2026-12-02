@@ -9,6 +9,8 @@ Static prototype of the Gold Coast Motors homepage (Naperville, IL), direction E
 - `sell.html` — sell your car (four steps and the offer form; takes year, make, model and mileage from the homepage form).
 - `services.html` — services. The four photographs in `assets/services/ph-*.webp` are placeholders from other projects: replace them with the dealer's own before production.
 - `about.html`, `contact.html` — about and contact (address, open-now status, hours, map, message form).
+- `privacy.html`, `terms.html` — the dealer's own legal text, word for word from gcmchicago.com (dated February 20, 2026). It still names the old Naperville address: the dealer has to confirm or update it.
+- `sitemap.html` — site map.
 - `assets/inner.css`, `assets/inner.js` — styles and behaviour of the inner pages (the first block of the CSS is the homepage stylesheet, unchanged).
 - `assets/` — optimised images used by the page.
 
