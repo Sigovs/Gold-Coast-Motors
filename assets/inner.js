@@ -140,8 +140,14 @@
     /* phone: the criteria open from one button. The sort select lives on the results line (form="tb") */
     const tx = $('.tb-x', form), tc = $('.tb-c', form);
     form.elements.sort.addEventListener('input', apply);
-    tx.addEventListener('click', () => { const o = tc.classList.toggle('open'); tx.setAttribute('aria-expanded', o); });
-    if ([...new URLSearchParams(location.search).keys()].some(k => !['q', 'sort', 'view'].includes(k))) { tc.classList.add('open'); tx.setAttribute('aria-expanded', 'true'); }
+    /* the panel opens by its measured height, then lets its content overflow (slider flags, focus rings); it closes from that height */
+    const setPanel = (o, now) => {
+      clearTimeout(tc.t); tx.setAttribute('aria-expanded', o);
+      if (o) { tc.classList.add('open'); tc.style.maxHeight = tc.scrollHeight + 'px'; tc.t = setTimeout(() => { tc.classList.add('done'); tc.style.maxHeight = 'none'; }, now || still ? 0 : 720); }
+      else { tc.style.maxHeight = tc.scrollHeight + 'px'; tc.classList.remove('done'); void tc.offsetHeight; tc.classList.remove('open'); tc.style.maxHeight = ''; }
+    };
+    tx.addEventListener('click', () => setPanel(!tc.classList.contains('open')));
+    if ([...new URLSearchParams(location.search).keys()].some(k => !['q', 'sort', 'view'].includes(k))) { setPanel(true, true); }
     models();
     const reset = () => { form.reset(); models(); apply(); form.elements.q.focus(); };
     clr.addEventListener('click', reset); $('#none-clear').addEventListener('click', reset);

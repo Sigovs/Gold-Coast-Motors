@@ -885,7 +885,15 @@ html:not(.js) .g-stage .st-nav,html:not(.js) .g-full,html:not(.js) .g-thumbs{dis
 @media (max-width:640px){
   html.js .tb{gap:12px}.more-s .cards{grid-template-columns:1fr}.tb .q input{height:56px;font-size:16px;padding-left:18px}.q-go{width:40px;height:40px}
   .st{margin:28px 0 32px}
-  html.js .tb-x{display:flex}html.js .tb-c:not(.open){display:none}html.js .tb-c{margin-top:8px}
+  html.js .tb-x{display:flex}
+  /* phone filters: the panel opens by height on the menu's ease, the fields follow one after another */
+  html.js .tb-c{max-height:0;margin-top:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .55s cubic-bezier(.22,1,.36,1),margin .55s cubic-bezier(.22,1,.36,1),opacity .4s ease,visibility 0s .55s}
+  html.js .tb-c.open{margin-top:8px;opacity:1;visibility:visible;transition:max-height .7s cubic-bezier(.22,1,.36,1),margin .6s cubic-bezier(.22,1,.36,1),opacity .45s ease,visibility 0s}
+  html.js .tb-c.done{overflow:visible}
+  html.js .tb-c > *{opacity:0;transform:translateY(-10px);transition:opacity .35s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+  html.js .tb-c.open > *{opacity:1;transform:none;transition:opacity .5s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+  html.js .tb-c.open > :nth-child(1){transition-delay:.06s}html.js .tb-c.open > :nth-child(2){transition-delay:.1s}html.js .tb-c.open > :nth-child(3){transition-delay:.14s}html.js .tb-c.open > :nth-child(4){transition-delay:.18s}html.js .tb-c.open > :nth-child(5){transition-delay:.22s}html.js .tb-c.open > :nth-child(6){transition-delay:.26s}html.js .tb-c.open > :nth-child(7){transition-delay:.3s}
+  .tb-x svg{transition:transform .5s cubic-bezier(.22,1,.36,1)}
   .gal-g{grid-template-columns:repeat(2,minmax(0,1fr))}.v-gal{padding-bottom:88px}.dis summary{padding:0 16px}.dis .eq{padding:0 4px}.dis summary h2{font-size:22px}
   .panels.two .pan::after{background:linear-gradient(180deg,rgb(7 9 12/.9) 0,rgb(7 9 12/.74) 48%,rgb(7 9 12/.2) 78%,rgb(11 15 19/.5) 100%)}
 
@@ -1338,3 +1346,4 @@ div.sm{padding:56px var(--pad) 128px}
 /* touch screens with the desktop bar: the dropdown opens on the first tap */
 .has-dd.open > .dd{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
 @media (prefers-reduced-motion:reduce){.msheet[open],.msheet.out,.msheet[open]::backdrop,.msheet.out::backdrop,.msheet[open] .ms-top,.msheet[open] nav > ul > li,.msheet[open] .ms-foot{animation:none}.ms-x .chev,.msheet nav .ms-sub,.ms-g.open .ms-sub{transition:none}}
+@media (prefers-reduced-motion:reduce){html.js .tb-c,html.js .tb-c.open,html.js .tb-c > *,html.js .tb-c.open > *{transition:none}}
