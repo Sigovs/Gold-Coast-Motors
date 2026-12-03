@@ -1356,3 +1356,5 @@ div.sm{padding:56px var(--pad) 128px}
   .v-cta .bx{flex:1 1 auto}
   .pan .bx{align-self:stretch;width:100%}
 }
+/* phones: no list/grid switch, the grid is always used (Alex, 2026-12-03) */
+@media (max-width:640px){.vw{display:none}}

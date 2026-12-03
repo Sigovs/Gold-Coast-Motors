@@ -133,10 +133,13 @@
     form.addEventListener('input', apply); form.addEventListener('submit', e => e.preventDefault());
     /* list or grid: remembered in this browser, carried in the address as ?view=grid */
     const vbs = $$('.vw button'), VKEY = 'gcm-view2';
-    let view = params.get('view') || (() => { try { return localStorage.getItem(VKEY); } catch (e) { return null; } })() || 'grid';
+    /* phones have no list view: the switch is hidden there and the grid is always used */
+    const phone = matchMedia('(max-width: 640px)');
+    let view = phone.matches ? 'grid' : params.get('view') || (() => { try { return localStorage.getItem(VKEY); } catch (e) { return null; } })() || 'grid';
     const setView = v => { view = v === 'list' ? 'list' : 'grid'; grid.classList.toggle('g', view === 'grid'); vbs.forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view)); try { localStorage.setItem(VKEY, view); } catch (e) {} };
     vbs.forEach(b => b.addEventListener('click', () => { setView(b.dataset.view); apply(); }));
     setView(view);
+    phone.addEventListener('change', e => { if (e.matches && view !== 'grid') { grid.classList.add('g'); view = 'grid'; vbs.forEach(b => b.setAttribute('aria-pressed', b.dataset.view === 'grid')); apply(); } });
     /* phone: the criteria open from one button. The sort select lives on the results line (form="tb") */
     const tx = $('.tb-x', form), tc = $('.tb-c', form);
     form.elements.sort.addEventListener('input', apply);
