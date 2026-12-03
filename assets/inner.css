@@ -1347,3 +1347,12 @@ div.sm{padding:56px var(--pad) 128px}
 .has-dd.open > .dd{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
 @media (prefers-reduced-motion:reduce){.msheet[open],.msheet.out,.msheet[open]::backdrop,.msheet.out::backdrop,.msheet[open] .ms-top,.msheet[open] nav > ul > li,.msheet[open] .ms-foot{animation:none}.ms-x .chev,.msheet nav .ms-sub,.ms-g.open .ms-sub{transition:none}}
 @media (prefers-reduced-motion:reduce){html.js .tb-c,html.js .tb-c.open,html.js .tb-c > *,html.js .tb-c.open > *{transition:none}}
+/* phones: section buttons run the full width, one under the other; the hero keeps its pair side by side (Alex, 2026-12-03) */
+@media (max-width:600px){
+  .cta:not(.h-copy .cta),.ab-a,.lot-a{flex-direction:column;align-items:stretch}
+  .cta:not(.h-copy .cta) .bx,.ab-a .bx,.lot-a .bx,.rv-foot .bx,.hd .r .bx{width:100%;margin-right:0;margin-left:0}
+  .rv-foot{align-items:stretch}
+  .r-a{flex-wrap:wrap}.r-a > .bx{flex:1 1 100%}
+  .v-cta .bx{flex:1 1 auto}
+  .pan .bx{align-self:stretch;width:100%}
+}

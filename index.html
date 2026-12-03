@@ -578,6 +578,15 @@ h2.kick{font-weight:400}
 }
 @media (max-width:370px){.h-copy .cta .bx{font-size:11px;letter-spacing:.03em;gap:8px}}
 @media (min-width:601px) and (max-width:860px){.h-copy .cta .bx{flex:none}}
+/* phones: section buttons run the full width, one under the other; the hero keeps its pair side by side (Alex, 2026-12-03) */
+@media (max-width:600px){
+  .cta:not(.h-copy .cta),.ab-a,.lot-a{flex-direction:column;align-items:stretch}
+  .cta:not(.h-copy .cta) .bx,.ab-a .bx,.lot-a .bx,.rv-foot .bx,.hd .r .bx{width:100%;margin-right:0;margin-left:0}
+  .rv-foot{align-items:stretch}
+  .r-a{flex-wrap:wrap}.r-a > .bx{flex:1 1 100%}
+  .v-cta .bx{flex:1 1 auto}
+  .pan .bx{align-self:stretch;width:100%}
+}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
 </head>
