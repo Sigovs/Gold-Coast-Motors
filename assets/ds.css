@@ -1,0 +1,71 @@
+/* Design system page only (design-system.html). Layout of the reference; the components themselves come from inner.css. */
+.ds code{font-family:var(--mono);font-size:.86em;color:var(--ink2)}
+.ds-lead{max-width:64ch;margin-top:24px;font-size:18px;line-height:1.45;color:var(--ink2)}
+.ds-toc ul{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:32px}
+.ds-toc a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);transition:color .2s}
+.ds-toc a:hover{color:var(--or)}
+.ds-sec{padding:104px var(--pad);scroll-margin-top:76px}
+.ds-sec:nth-of-type(odd){background:var(--bg2)}
+.ds-h{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 64px;align-items:end;margin-bottom:48px}
+.ds-h h2{font-size:clamp(44px,4.4vw,63px)}
+.ds-h p{max-width:60ch;color:var(--ink2);line-height:1.5}
+.ds-h3{margin:44px 0 16px;font-family:var(--mono);font-weight:400;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+.ds-h3:first-of-type{margin-top:0}
+.ds-p{max-width:72ch;margin-top:32px;color:var(--ink2);line-height:1.55}
+/* principles */
+.ds-pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 64px;counter-reset:p}
+.ds-pr li{counter-increment:p;position:relative;padding-left:44px;color:var(--ink2);line-height:1.55}
+.ds-pr li::before{content:counter(p,decimal-leading-zero);position:absolute;left:0;top:3px;font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:var(--or)}
+.ds-pr b{color:var(--ink);font-weight:500}
+/* swatches */
+.ds-sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.ds-sw{display:grid;gap:6px;padding:12px 12px 16px;border-radius:6px;background:#0d1016;border:1px solid rgb(236 238 241/.08)}
+.ds-chip{height:84px;border-radius:4px;margin-bottom:8px}
+.ds-sw b{font-family:var(--mono);font-weight:500;font-size:14px}
+.ds-sw > span:last-child{font-size:14px;line-height:1.45;color:var(--ink3)}
+/* type */
+.ds-tys{display:grid}
+.ds-ty{display:grid;grid-template-columns:180px minmax(0,1fr) 280px;gap:16px 40px;align-items:center;padding:22px 0}
+.ds-ty-s{min-width:0;overflow-wrap:anywhere}
+.ds-ty code{font-size:13px;line-height:1.5;color:var(--ink3)}
+/* layout facts */
+.ds-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px}
+.ds-kv div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;padding:14px 0}
+.ds-kv dt{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);padding-top:2px}
+.ds-kv dd{margin:0;color:var(--ink2);line-height:1.5}
+/* specimens */
+.ds-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px;margin-top:16px}
+.ds-row:first-child{margin-top:0}
+.ds-col{display:grid;gap:16px;flex:1 1 360px;align-content:start}
+.ds-spec{flex:1 1 280px;min-width:0;margin:0;display:flex;flex-direction:column;border-radius:6px;border:1px solid rgb(236 238 241/.08);background:var(--bg)}
+.ds-spec.ds-wide{flex-basis:100%}
+.ds-spec figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:14px 18px;background:#0d1016;border-radius:6px 6px 0 0}
+.ds-note{font-size:14px;color:var(--ink3)}
+.ds-stage{flex:1;display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;gap:12px;padding:32px 24px;min-width:0}
+.ds-stage > *{min-width:0}
+.ds-forms > .ds-spec{flex:1.2 1 420px}
+.ds-w{width:100%;max-width:420px}
+.ds-stage > form, .ds-stage > ul, .ds-stage > ol, .ds-stage > dl, .ds-stage > nav, .ds-stage > .hd, .ds-stage > div, .ds-stage > aside{flex:1 1 100%}
+/* components out of their sections */
+.ds-bar{position:static;height:auto;padding:0;background:none;box-shadow:none;animation:none;justify-content:flex-start}
+.ds-bar nav > ul{display:flex}
+.ds-tall .ds-stage{align-items:flex-start;min-height:300px}
+.bar .ds-open > ul.dd{opacity:1;visibility:visible;transform:none}
+.ds-pg{position:relative;height:40px}
+.ds-pg .h-pg{position:absolute;left:6px;top:50%;bottom:auto;transform:translateY(-50%)}
+.ds-dock{position:relative;display:flex;justify-content:center;padding:40px 16px;border-radius:4px;background:url(e-hero-n1-1440.webp) center/cover}
+.ds-dock .dock{position:relative;right:auto;top:auto;transform:none;width:360px;max-width:100%;margin:0}
+.ds-stage > .vw{flex:none}
+.ds-cards{display:block;overflow:visible;max-width:420px}
+.ds-list{display:grid;margin:0;padding:0;list-style:none}
+.ds-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ds-pan{display:block;background:none}
+.ds-pan .pan{min-height:380px;border-radius:4px}
+.ds-tabs{position:static;display:grid;grid-template-rows:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ds-ig{width:260px;height:260px;display:flex}
+.ds-ig .ig-t{flex:1}
+.ds-spec .none{padding:32px 0}
+.ds-ul{display:grid;gap:14px;max-width:80ch;color:var(--ink2);line-height:1.55}
+.ds-ul b{color:var(--ink);font-weight:500}
+@media (max-width:1100px){.ds-h,.ds-pr,.ds-kv{grid-template-columns:minmax(0,1fr)}.ds-ty{grid-template-columns:minmax(0,1fr)}.ds-ty{gap:10px}}
+@media (max-width:860px){.ds-sec{padding:72px var(--pad)}.ds-stage{padding:24px 16px}.ds-kv div{grid-template-columns:minmax(0,1fr);gap:4px}.ds-bar nav > ul{display:flex}}
