@@ -26,17 +26,17 @@
       if (!sheet.open || sheet.classList.contains('out')) return;
       if (still) { sheet.close(); return; }
       sheet.classList.add('out');
-      const end = () => { clearTimeout(t); sheet.classList.remove('out'); sheet.close(); }, t = setTimeout(end, 600);
+      const end = () => { clearTimeout(t); sheet.classList.remove('out'); sheet.close(); }, t = setTimeout(end, 800);
       sheet.addEventListener('animationend', end, { once: true });
     };
-    mnu.addEventListener('click', () => { lock(true); sheet.showModal(); mnu.setAttribute('aria-expanded', 'true'); });
+    mnu.addEventListener('click', () => { lock(true); sheet.showModal(); sheet.focus({ preventScroll: true }); mnu.setAttribute('aria-expanded', 'true'); });
     sheet.addEventListener('cancel', e => { e.preventDefault(); shut(); });
     sheet.addEventListener('close', () => { mnu.setAttribute('aria-expanded', 'false'); lock(false); });
     $$('[data-close]', sheet).forEach(b => b.addEventListener('click', shut));
     $$('a', sheet).forEach(a => a.addEventListener('click', () => sheet.close()));
     $$('.ms-x', sheet).forEach(b => b.addEventListener('click', () => {
-      const sub = document.getElementById(b.getAttribute('aria-controls')), on = b.getAttribute('aria-expanded') !== 'true';
-      b.setAttribute('aria-expanded', on); sub.hidden = !on;
+      const on = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', on); b.parentElement.classList.toggle('open', on);
     }));
   }
   /* touch screens with the desktop bar: the first tap on Inventory opens the dropdown, the second follows the link */

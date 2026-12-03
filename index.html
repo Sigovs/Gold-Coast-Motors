@@ -81,6 +81,8 @@ section[id],footer[id],form[id]{scroll-margin-top:84px}
 /* HERO SLIDES: the lakefront at night from two positions, then the showroom after hours; the light crosses from one view to the next */
 .hero-img .hs{position:absolute;inset:0;opacity:0;transition:opacity 1.6s cubic-bezier(.4,0,.2,1)}
 .hero-img .hs.on{opacity:1}
+.hero-img.swipe .hs{transition-duration:.7s}
+.hero{touch-action:pan-y}.hero-img img{-webkit-user-drag:none;user-select:none}
 .hero-img .hs-gt2{filter:none;object-position:50% 55%}
 .hero-img .hs-light{filter:none;object-position:50% 50%}
 .h-pg{position:absolute;left:var(--pad);bottom:24px;z-index:2;display:flex;align-items:center;margin-left:-6px}
@@ -518,25 +520,42 @@ h2.kick{font-weight:400}
 .ms-foot{display:grid;gap:14px;margin-top:40px;font-size:15px;color:var(--ink3)}
 .ms-foot .ph{color:var(--ink)}
 @media (max-width:860px){.mnu{display:grid}.bar nav{gap:0}.bar .pill .n{display:none}.bar .pill{width:44px;height:44px;padding:0;justify-content:center}}
-/* phone menu: slides in from the right; Inventory opens its own list */
-.msheet{position:fixed;inset:0;height:100%;height:100dvh;overscroll-behavior:contain}
+/* phone menu: slides in from the right on a soft ease; the items follow; Inventory opens its own list by height */
+.msheet{position:fixed;inset:0;height:100%;height:100dvh;overscroll-behavior:contain;-webkit-tap-highlight-color:transparent}
+.msheet:focus{outline:none}
+.msheet .logo:focus,.msheet .logo:focus-visible{outline:none}
+.msheet a,.msheet button{-webkit-tap-highlight-color:transparent}
 .msheet::backdrop{background:rgb(7 9 12/.72)}
-.msheet[open]{animation:msIn .5s cubic-bezier(.2,.7,.2,1)}
-.msheet.out{animation:msOut .32s cubic-bezier(.4,0,1,1) forwards}
+.msheet[open]{animation:msIn .7s cubic-bezier(.22,1,.36,1)}
+.msheet[open]::backdrop{animation:msFade .7s ease}
+.msheet.out{animation:msOut .5s cubic-bezier(.65,0,.35,1) forwards}
+.msheet.out::backdrop{animation:msFadeOut .5s ease forwards}
 @keyframes msIn{from{transform:translateX(100%)}}
 @keyframes msOut{to{transform:translateX(100%)}}
-.ms-x{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;padding:0;border:0;background:none;color:var(--ink);font-family:var(--disp);font-weight:600;font-size:34px;line-height:1;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;text-align:left}
-.ms-x .chev{width:18px;height:18px;margin-right:4px;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
-.ms-x[aria-expanded=true] .chev{transform:rotate(180deg)}
+@keyframes msFade{from{opacity:0}}
+@keyframes msFadeOut{to{opacity:0}}
+@keyframes msItem{from{opacity:0;transform:translateX(28px)}}
+.msheet[open] .ms-top,.msheet[open] nav > ul > li,.msheet[open] .ms-foot{animation:msItem .8s cubic-bezier(.22,1,.36,1) backwards}
+.msheet[open] .ms-top{animation-delay:.12s}
+.msheet[open] nav > ul > li:nth-child(1){animation-delay:.16s}
+.msheet[open] nav > ul > li:nth-child(2){animation-delay:.2s}
+.msheet[open] nav > ul > li:nth-child(3){animation-delay:.24s}
+.msheet[open] nav > ul > li:nth-child(4){animation-delay:.28s}
+.msheet[open] nav > ul > li:nth-child(5){animation-delay:.32s}
+.msheet[open] nav > ul > li:nth-child(6){animation-delay:.36s}
+.msheet[open] .ms-foot{animation-delay:.42s}
+.ms-x{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;padding:0;border:0;background:none;color:var(--ink);font-family:var(--disp);font-weight:600;font-size:34px;line-height:1;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;text-align:left;transition:color .35s ease}
+.ms-x .chev{width:18px;height:18px;margin-right:4px;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.ms-g.open .ms-x .chev{transform:rotate(180deg)}
 .ms-x.cur{color:var(--or)}
 .ms-x:focus{outline:none}.ms-x:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.msheet nav .ms-sub{display:grid;gap:0;margin:0 0 10px}
-.msheet nav .ms-sub[hidden]{display:none}
-.msheet nav .ms-sub a{min-height:48px;font-size:22px;font-weight:500;letter-spacing:.06em;color:var(--ink2)}
+.msheet nav .ms-sub{display:grid;gap:0;margin:0;max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .55s cubic-bezier(.22,1,.36,1),opacity .4s ease,margin .55s cubic-bezier(.22,1,.36,1),visibility 0s .55s}
+.ms-g.open .ms-sub{max-height:240px;opacity:1;visibility:visible;margin:0 0 10px;transition:max-height .6s cubic-bezier(.22,1,.36,1),opacity .45s ease .08s,margin .6s cubic-bezier(.22,1,.36,1),visibility 0s}
+.msheet nav .ms-sub a{min-height:48px;font-size:22px;font-weight:500;letter-spacing:.06em;color:var(--ink2);transition:color .3s ease}
 .msheet nav .ms-sub a[aria-current]{color:var(--or)}
 /* touch screens with the desktop bar: the dropdown opens on the first tap */
 .has-dd.open > .dd{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
-@media (prefers-reduced-motion:reduce){.msheet[open],.msheet.out{animation:none}.ms-x .chev{transition:none}}
+@media (prefers-reduced-motion:reduce){.msheet[open],.msheet.out,.msheet[open]::backdrop,.msheet.out::backdrop,.msheet[open] .ms-top,.msheet[open] nav > ul > li,.msheet[open] .ms-foot{animation:none}.ms-x .chev,.msheet nav .ms-sub,.ms-g.open .ms-sub{transition:none}}
 /* PHONE HERO (Alex, 2026-12-03): one full screen. 9:16 photo under the header; the title sits on the photo, the two buttons side by side under it; no dots */
 @media (max-width:860px){
   .hdr{position:absolute;background:none}
@@ -580,9 +599,9 @@ h2.kick{font-weight:400}
     </nav>
   </div>
 </header>
-<dialog class="msheet" id="msheet" aria-label="Menu" data-lenis-prevent>
+<dialog class="msheet" id="msheet" aria-label="Menu" tabindex="-1" autofocus data-lenis-prevent>
   <div class="ms-top"><a class="logo" href="index.html" aria-label="Gold Coast Motors, home"><img src="assets/brand/logo-h-light.svg" alt="" width="263" height="47"></a><button class="cn" type="button" data-close aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
-  <nav aria-label="Main, mobile"><ul><li class="ms-g"><button class="ms-x" type="button" aria-expanded="false" aria-controls="ms-inv">Inventory<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></button><ul class="ms-sub" id="ms-inv" hidden><li><a href="inventory.html">Current Inventory</a></li><li><a href="#">Sold Inventory</a></li><li><a href="#">Specials</a></li><li><a href="sell.html">Sell Your Car</a></li></ul></li><li><a href="financing.html">Financing</a></li><li><a href="sell.html">Sell Your Car</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+  <nav aria-label="Main, mobile"><ul><li class="ms-g"><button class="ms-x" type="button" aria-expanded="false" aria-controls="ms-inv">Inventory<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></button><ul class="ms-sub" id="ms-inv"><li><a href="inventory.html">Current Inventory</a></li><li><a href="#">Sold Inventory</a></li><li><a href="#">Specials</a></li><li><a href="sell.html">Sell Your Car</a></li></ul></li><li><a href="financing.html">Financing</a></li><li><a href="sell.html">Sell Your Car</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
   <div class="ms-foot"><a class="ph" href="tel:+16303059900">630-305-9900</a><p>3880 E. Main Street, St. Charles, IL<br>Mon–Fri 10–6 · Sat 10–5</p></div>
 </dialog>
 <main>
@@ -843,6 +862,19 @@ h2.kick{font-weight:400}
   dock.addEventListener('focusout', e => { if (!dock.contains(e.relatedTarget)) { hold = false; tick(); } });
   document.addEventListener('visibilitychange', tick);
   tick();
+  /* drag the hero sideways (finger or mouse) to change the photo; vertical scrolling is left to the browser */
+  const heroEl = $('.hero'), heroImg = $('.hero-img');
+  let sx = 0, sy = 0, sId = null;
+  heroEl.addEventListener('pointerdown', e => { if (e.button > 0 || e.target.closest('.dock, a, button, input, select, label')) return; sId = e.pointerId; sx = e.clientX; sy = e.clientY; });
+  const drop = e => {
+    if (e.pointerId !== sId) return; sId = null;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    heroImg.classList.add('swipe'); show((hi + (dx < 0 ? 1 : -1) + hs.length) % hs.length); tick();
+    clearTimeout(heroImg.t); heroImg.t = setTimeout(() => heroImg.classList.remove('swipe'), 900);
+  };
+  heroEl.addEventListener('pointerup', drop);
+  heroEl.addEventListener('pointercancel', () => { sId = null; });
   /* inventory arrows */
   const track = $('#inv-track'), cp = $('.cn-p'), cnx = $('.cn-n');
   const stepW = () => { const c = track.querySelector('.card'); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 20) : track.clientWidth; };
@@ -1109,17 +1141,17 @@ h2.kick{font-weight:400}
       if (!sheet.open || sheet.classList.contains('out')) return;
       if (still) { sheet.close(); return; }
       sheet.classList.add('out');
-      const end = () => { clearTimeout(t); sheet.classList.remove('out'); sheet.close(); }, t = setTimeout(end, 600);
+      const end = () => { clearTimeout(t); sheet.classList.remove('out'); sheet.close(); }, t = setTimeout(end, 800);
       sheet.addEventListener('animationend', end, { once: true });
     };
-    mnu.addEventListener('click', () => { lock(true); sheet.showModal(); mnu.setAttribute('aria-expanded', 'true'); });
+    mnu.addEventListener('click', () => { lock(true); sheet.showModal(); sheet.focus({ preventScroll: true }); mnu.setAttribute('aria-expanded', 'true'); });
     sheet.addEventListener('cancel', e => { e.preventDefault(); shut(); });
     sheet.addEventListener('close', () => { mnu.setAttribute('aria-expanded', 'false'); lock(false); });
     $$('[data-close]', sheet).forEach(b => b.addEventListener('click', shut));
     $$('a', sheet).forEach(a => a.addEventListener('click', () => sheet.close()));
     $$('.ms-x', sheet).forEach(b => b.addEventListener('click', () => {
-      const sub = document.getElementById(b.getAttribute('aria-controls')), on = b.getAttribute('aria-expanded') !== 'true';
-      b.setAttribute('aria-expanded', on); sub.hidden = !on;
+      const on = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', on); b.parentElement.classList.toggle('open', on);
     }));
   }
   /* touch screens with the desktop bar: the first tap on Inventory opens the dropdown, the second follows the link */
