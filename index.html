@@ -77,7 +77,7 @@ section[id],footer[id],form[id]{scroll-margin-top:84px}
 .hero{position:relative;height:100svh;min-height:760px;max-height:1080px;overflow:hidden;isolation:isolate}
 @media (min-width:861px){.shot .hero{height:900px!important}}
 .hero-img{position:absolute;inset:0;z-index:-2}
-.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:brightness(.62) contrast(1.06) saturate(.9)}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:brightness(.72) contrast(1.06) saturate(.9)}
 /* HERO SLIDES: the lakefront at night from two positions, then the showroom after hours; the light crosses from one view to the next */
 .hero-img .hs{position:absolute;inset:0;opacity:0;transition:opacity 1.6s cubic-bezier(.4,0,.2,1)}
 .hero-img .hs.on{opacity:1}
@@ -537,6 +537,28 @@ h2.kick{font-weight:400}
 /* touch screens with the desktop bar: the dropdown opens on the first tap */
 .has-dd.open > .dd{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
 @media (prefers-reduced-motion:reduce){.msheet[open],.msheet.out{animation:none}.ms-x .chev{transition:none}}
+/* PHONE HERO (Alex, 2026-12-03): one full screen. 9:16 photo under the header; the title sits on the photo, the two buttons side by side under it; no dots */
+@media (max-width:860px){
+  .hdr{position:absolute;background:none}
+  .hero{padding-bottom:0}
+  .hero-img{height:100svh;min-height:560px;max-height:none}
+  .hero-img::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgb(7 9 12/.62) 0,rgb(7 9 12/0) 24%,rgb(7 9 12/0) 44%,rgb(7 9 12/.55) 64%,rgb(7 9 12/.92) 100%)}
+  .h-pg{display:none}
+  .h-copy{position:absolute;left:0;right:0;top:0;height:100svh;min-height:560px;max-width:none;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) 28px;pointer-events:none}
+  .h-copy > *{pointer-events:auto}
+  .h-copy h1{font-size:clamp(44px,12vw,64px)}
+  .h-copy .cta{flex-wrap:nowrap;gap:8px;margin-top:22px}
+  .h-copy .cta .bx{flex:1 1 auto;justify-content:space-between;padding:0 5px 0 12px;gap:10px;font-size:12px;letter-spacing:.06em}
+  .h-copy .cta .bx i{width:34px;height:34px}
+  .hero .dock{margin-top:32px}
+  /* each slide is the desktop photo, framed for a tall screen: the window is moved onto the car */
+  .hero-img .hs:nth-child(1){object-position:13% 50%}
+  .hero-img .hs:nth-child(2){object-position:13% 50%}
+  .hero-img .hs:nth-child(3){object-position:59% 50%}
+  .hero-img .hs:nth-child(4){object-position:57% 50%}
+}
+@media (max-width:370px){.h-copy .cta .bx{font-size:11px;letter-spacing:.03em;gap:8px}}
+@media (min-width:601px) and (max-width:860px){.h-copy .cta .bx{flex:none}}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
 </head>
@@ -565,7 +587,7 @@ h2.kick{font-weight:400}
 </dialog>
 <main>
 <section class="hero" aria-labelledby="h1">
-  <div class="hero-img"><picture><source media="(max-width:860px)" srcset="assets/e-hero-n3-m.webp" width="960" height="1200"><img class="hs on" src="assets/e-hero-n3-2560.webp" srcset="assets/e-hero-n3-1440.webp 1440w, assets/e-hero-n3-2560.webp 2560w" sizes="100vw" alt="Rear view of sports cars with tail lights on at the lakefront (generated artwork)" width="2560" height="1440" fetchpriority="high"></picture><picture><source media="(max-width:860px)" srcset="assets/e-hero-n1-m.webp" width="960" height="1200"><img class="hs" src="assets/e-hero-n1-2560.webp" srcset="assets/e-hero-n1-1440.webp 1440w, assets/e-hero-n1-2560.webp 2560w" sizes="100vw" alt="Sports cars on the Chicago lakefront at night, skyline behind (generated artwork)" width="2560" height="1440" fetchpriority="low" decoding="async" aria-hidden="true"></picture><picture><source media="(max-width:860px)" srcset="assets/e-hero-gt2n-m.webp" width="960" height="1200"><img class="hs hs-gt2" src="assets/e-hero-gt2n-2413.webp" srcset="assets/e-hero-gt2n-1440.webp 1440w, assets/e-hero-gt2n-2413.webp 2413w" sizes="100vw" alt="Red Porsche 911 GT2 RS on a wet plaza at night, city skyline behind" width="2413" height="1485" fetchpriority="low" decoding="async" aria-hidden="true"></picture><picture><source media="(max-width:860px)" srcset="assets/e-hero-mcl-m.webp" width="960" height="1200"><img class="hs hs-light" src="assets/e-hero-mcl-1920.webp" srcset="assets/e-hero-mcl-1440.webp 1440w, assets/e-hero-mcl-1920.webp 1920w" sizes="100vw" alt="Blue McLaren 720S with its doors up on a wet Chicago riverwalk at dusk" width="1920" height="1080" fetchpriority="low" decoding="async" aria-hidden="true"></picture></div>
+  <div class="hero-img"><img class="hs on" src="assets/e-hero-n3-2560.webp" srcset="assets/e-hero-n3-1440.webp 1440w, assets/e-hero-n3-2560.webp 2560w" sizes="(max-width:860px) 300vw, 100vw" alt="Rear view of sports cars with tail lights on at the lakefront (generated artwork)" width="2560" height="1440" fetchpriority="high"><img class="hs" src="assets/e-hero-n1-2560.webp" srcset="assets/e-hero-n1-1440.webp 1440w, assets/e-hero-n1-2560.webp 2560w" sizes="(max-width:860px) 300vw, 100vw" alt="Sports cars on the Chicago lakefront at night, skyline behind (generated artwork)" width="2560" height="1440" fetchpriority="low" decoding="async" aria-hidden="true"><img class="hs hs-gt2" src="assets/e-hero-gt2n-2413.webp" srcset="assets/e-hero-gt2n-1440.webp 1440w, assets/e-hero-gt2n-2413.webp 2413w" sizes="(max-width:860px) 300vw, 100vw" alt="Red Porsche 911 GT2 RS on a wet plaza at night, city skyline behind" width="2413" height="1485" fetchpriority="low" decoding="async" aria-hidden="true"><img class="hs hs-light" src="assets/e-hero-mcl-1920.webp" srcset="assets/e-hero-mcl-1440.webp 1440w, assets/e-hero-mcl-1920.webp 1920w" sizes="(max-width:860px) 300vw, 100vw" alt="Blue McLaren 720S with its doors up on a wet Chicago riverwalk at dusk" width="1920" height="1080" fetchpriority="low" decoding="async" aria-hidden="true"></div>
   <div class="h-pg" role="group" aria-label="Hero photos"><button type="button" aria-label="Photo 1 of 4" aria-current="true"></button><button type="button" aria-label="Photo 2 of 4" aria-current="false"></button><button type="button" aria-label="Photo 3 of 4" aria-current="false"></button><button type="button" aria-label="Photo 4 of 4" aria-current="false"></button></div>
   <div class="h-copy">
     <h1 id="h1"><span class="ln"><span>Driven by</span></span><span class="ln"><span>passion,</span></span><span class="ln"><span>defined by</span></span><span class="ln"><span>rarity.</span></span></h1>
