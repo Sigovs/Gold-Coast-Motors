@@ -493,7 +493,7 @@ h2.kick{font-weight:400}
 @media (min-width:861px) and (max-width:1040px){.logo img{width:160px}.bar ul{font-size:15px;gap:14px}.pill .n{display:none}.pill{width:40px;padding:0;justify-content:center}}
 @media (max-width:860px){
   .hdr{position:relative;background:var(--bg)}.bar ul{display:none}.util .u-addr{display:none}
-  .hero{height:auto;min-height:0;max-height:none;padding-bottom:56px}.hero-img{position:relative;height:60vw}.h-pg{bottom:auto;top:calc(60vw - 40px);left:var(--pad)}
+  .hero{height:auto;min-height:0;max-height:none;padding-bottom:56px}.hero-img{position:relative;height:min(125vw,82svh)}.h-pg{bottom:auto;top:calc(min(125vw,82svh) - 40px);left:var(--pad)}
   .h-copy{position:relative;left:auto;top:auto;transform:none;padding:32px var(--pad) 0}
   .dock{position:relative;right:auto;top:auto;transform:none;width:auto;margin:40px var(--pad) 0}
   .scroll{display:none}.cards,.panels,.quotes{grid-template-columns:1fr}.pan{min-height:220px}.i-img{max-width:560px}.lot{grid-template-columns:1fr;row-gap:48px}.p-hd{flex-direction:column;align-items:flex-start;gap:20px}
@@ -518,6 +518,25 @@ h2.kick{font-weight:400}
 .ms-foot{display:grid;gap:14px;margin-top:40px;font-size:15px;color:var(--ink3)}
 .ms-foot .ph{color:var(--ink)}
 @media (max-width:860px){.mnu{display:grid}.bar nav{gap:0}.bar .pill .n{display:none}.bar .pill{width:44px;height:44px;padding:0;justify-content:center}}
+/* phone menu: slides in from the right; Inventory opens its own list */
+.msheet{position:fixed;inset:0;height:100%;height:100dvh;overscroll-behavior:contain}
+.msheet::backdrop{background:rgb(7 9 12/.72)}
+.msheet[open]{animation:msIn .5s cubic-bezier(.2,.7,.2,1)}
+.msheet.out{animation:msOut .32s cubic-bezier(.4,0,1,1) forwards}
+@keyframes msIn{from{transform:translateX(100%)}}
+@keyframes msOut{to{transform:translateX(100%)}}
+.ms-x{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;padding:0;border:0;background:none;color:var(--ink);font-family:var(--disp);font-weight:600;font-size:34px;line-height:1;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;text-align:left}
+.ms-x .chev{width:18px;height:18px;margin-right:4px;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.ms-x[aria-expanded=true] .chev{transform:rotate(180deg)}
+.ms-x.cur{color:var(--or)}
+.ms-x:focus{outline:none}.ms-x:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.msheet nav .ms-sub{display:grid;gap:0;margin:0 0 10px}
+.msheet nav .ms-sub[hidden]{display:none}
+.msheet nav .ms-sub a{min-height:48px;font-size:22px;font-weight:500;letter-spacing:.06em;color:var(--ink2)}
+.msheet nav .ms-sub a[aria-current]{color:var(--or)}
+/* touch screens with the desktop bar: the dropdown opens on the first tap */
+.has-dd.open > .dd{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+@media (prefers-reduced-motion:reduce){.msheet[open],.msheet.out{animation:none}.ms-x .chev{transition:none}}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
 </head>
@@ -541,12 +560,12 @@ h2.kick{font-weight:400}
 </header>
 <dialog class="msheet" id="msheet" aria-label="Menu" data-lenis-prevent>
   <div class="ms-top"><a class="logo" href="index.html" aria-label="Gold Coast Motors, home"><img src="assets/brand/logo-h-light.svg" alt="" width="263" height="47"></a><button class="cn" type="button" data-close aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
-  <nav aria-label="Main, mobile"><ul><li><a href="inventory.html">Inventory</a></li><li><a href="financing.html">Financing</a></li><li><a href="sell.html">Sell Your Car</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+  <nav aria-label="Main, mobile"><ul><li class="ms-g"><button class="ms-x" type="button" aria-expanded="false" aria-controls="ms-inv">Inventory<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></button><ul class="ms-sub" id="ms-inv" hidden><li><a href="inventory.html">Current Inventory</a></li><li><a href="#">Sold Inventory</a></li><li><a href="#">Specials</a></li><li><a href="sell.html">Sell Your Car</a></li></ul></li><li><a href="financing.html">Financing</a></li><li><a href="sell.html">Sell Your Car</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
   <div class="ms-foot"><a class="ph" href="tel:+16303059900">630-305-9900</a><p>3880 E. Main Street, St. Charles, IL<br>Mon–Fri 10–6 · Sat 10–5</p></div>
 </dialog>
 <main>
 <section class="hero" aria-labelledby="h1">
-  <div class="hero-img"><img class="hs on" src="assets/e-hero-n3-2560.webp" srcset="assets/e-hero-n3-1440.webp 1440w, assets/e-hero-n3-2560.webp 2560w" sizes="100vw" alt="Rear view of sports cars with tail lights on at the lakefront (generated artwork)" width="2560" height="1440" fetchpriority="high"><img class="hs" src="assets/e-hero-n1-2560.webp" srcset="assets/e-hero-n1-1440.webp 1440w, assets/e-hero-n1-2560.webp 2560w" sizes="100vw" alt="Sports cars on the Chicago lakefront at night, skyline behind (generated artwork)" width="2560" height="1440" fetchpriority="low" decoding="async" aria-hidden="true"><img class="hs hs-gt2" src="assets/e-hero-gt2n-2413.webp" srcset="assets/e-hero-gt2n-1440.webp 1440w, assets/e-hero-gt2n-2413.webp 2413w" sizes="100vw" alt="Red Porsche 911 GT2 RS on a wet plaza at night, city skyline behind" width="2413" height="1485" fetchpriority="low" decoding="async" aria-hidden="true"><img class="hs hs-light" src="assets/e-hero-mcl-1920.webp" srcset="assets/e-hero-mcl-1440.webp 1440w, assets/e-hero-mcl-1920.webp 1920w" sizes="100vw" alt="Blue McLaren 720S with its doors up on a wet Chicago riverwalk at dusk" width="1920" height="1080" fetchpriority="low" decoding="async" aria-hidden="true"></div>
+  <div class="hero-img"><picture><source media="(max-width:860px)" srcset="assets/e-hero-n3-m.webp" width="960" height="1200"><img class="hs on" src="assets/e-hero-n3-2560.webp" srcset="assets/e-hero-n3-1440.webp 1440w, assets/e-hero-n3-2560.webp 2560w" sizes="100vw" alt="Rear view of sports cars with tail lights on at the lakefront (generated artwork)" width="2560" height="1440" fetchpriority="high"></picture><picture><source media="(max-width:860px)" srcset="assets/e-hero-n1-m.webp" width="960" height="1200"><img class="hs" src="assets/e-hero-n1-2560.webp" srcset="assets/e-hero-n1-1440.webp 1440w, assets/e-hero-n1-2560.webp 2560w" sizes="100vw" alt="Sports cars on the Chicago lakefront at night, skyline behind (generated artwork)" width="2560" height="1440" fetchpriority="low" decoding="async" aria-hidden="true"></picture><picture><source media="(max-width:860px)" srcset="assets/e-hero-gt2n-m.webp" width="960" height="1200"><img class="hs hs-gt2" src="assets/e-hero-gt2n-2413.webp" srcset="assets/e-hero-gt2n-1440.webp 1440w, assets/e-hero-gt2n-2413.webp 2413w" sizes="100vw" alt="Red Porsche 911 GT2 RS on a wet plaza at night, city skyline behind" width="2413" height="1485" fetchpriority="low" decoding="async" aria-hidden="true"></picture><picture><source media="(max-width:860px)" srcset="assets/e-hero-mcl-m.webp" width="960" height="1200"><img class="hs hs-light" src="assets/e-hero-mcl-1920.webp" srcset="assets/e-hero-mcl-1440.webp 1440w, assets/e-hero-mcl-1920.webp 1920w" sizes="100vw" alt="Blue McLaren 720S with its doors up on a wet Chicago riverwalk at dusk" width="1920" height="1080" fetchpriority="low" decoding="async" aria-hidden="true"></picture></div>
   <div class="h-pg" role="group" aria-label="Hero photos"><button type="button" aria-label="Photo 1 of 4" aria-current="true"></button><button type="button" aria-label="Photo 2 of 4" aria-current="false"></button><button type="button" aria-label="Photo 3 of 4" aria-current="false"></button><button type="button" aria-label="Photo 4 of 4" aria-current="false"></button></div>
   <div class="h-copy">
     <h1 id="h1"><span class="ln"><span>Driven by</span></span><span class="ln"><span>passion,</span></span><span class="ln"><span>defined by</span></span><span class="ln"><span>rarity.</span></span></h1>
@@ -1052,12 +1071,42 @@ h2.kick{font-weight:400}
 })();
 </script>
 <script>
-/* phone menu: a full-screen dialog, as on the inner pages; scrolling stops while it is open */
-(() => { const s = document.getElementById('msheet'), m = document.querySelector('.mnu'); if (!s || !m || !s.showModal) return;
-  const lock = on => { const l = window.gcmLenis; if (l) on ? l.stop() : l.start(); document.documentElement.style.overflow = on ? 'hidden' : ''; };
-  m.addEventListener('click', () => { s.showModal(); m.setAttribute('aria-expanded', 'true'); lock(true); });
-  s.addEventListener('close', () => { m.setAttribute('aria-expanded', 'false'); lock(false); });
-  s.querySelectorAll('[data-close], a').forEach(b => b.addEventListener('click', () => s.close())); })();
+(() => {
+  const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, lenis = window.gcmLenis || null;
+  let lockY = 0;
+  const lock = on => {
+    const b = document.body.style;
+    if (on) { if (lenis) lenis.stop(); lockY = scrollY; Object.assign(b, { position: 'fixed', top: `-${lockY}px`, left: '0', right: '0', width: '100%' }); }
+    else { Object.assign(b, { position: '', top: '', left: '', right: '', width: '' }); scrollTo(0, lockY); if (lenis) { lenis.scrollTo(lockY, { immediate: true, force: true }); lenis.start(); } }
+  };
+  /* phone menu: slides in from the right; Esc and the close button slide it out; Inventory opens its own list */
+  const sheet = $('.msheet'), mnu = $('.mnu');
+  if (sheet && mnu && sheet.showModal) {
+    const shut = () => {
+      if (!sheet.open || sheet.classList.contains('out')) return;
+      if (still) { sheet.close(); return; }
+      sheet.classList.add('out');
+      const end = () => { clearTimeout(t); sheet.classList.remove('out'); sheet.close(); }, t = setTimeout(end, 600);
+      sheet.addEventListener('animationend', end, { once: true });
+    };
+    mnu.addEventListener('click', () => { lock(true); sheet.showModal(); mnu.setAttribute('aria-expanded', 'true'); });
+    sheet.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+    sheet.addEventListener('close', () => { mnu.setAttribute('aria-expanded', 'false'); lock(false); });
+    $$('[data-close]', sheet).forEach(b => b.addEventListener('click', shut));
+    $$('a', sheet).forEach(a => a.addEventListener('click', () => sheet.close()));
+    $$('.ms-x', sheet).forEach(b => b.addEventListener('click', () => {
+      const sub = document.getElementById(b.getAttribute('aria-controls')), on = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', on); sub.hidden = !on;
+    }));
+  }
+  /* touch screens with the desktop bar: the first tap on Inventory opens the dropdown, the second follows the link */
+  $$('.has-dd > a').forEach(a => a.addEventListener('click', e => {
+    const li = a.parentElement;
+    if (matchMedia('(hover: none)').matches && !li.classList.contains('open')) { e.preventDefault(); li.classList.add('open'); }
+  }));
+  document.addEventListener('click', e => { if (!e.target.closest('.has-dd')) $$('.has-dd.open').forEach(li => li.classList.remove('open')); });
+})();
 </script>
 </body>
 </html>

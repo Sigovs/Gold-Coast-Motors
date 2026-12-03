@@ -7,21 +7,44 @@
   /* smooth scroll: not built under reduced motion; horizontal rows are marked data-lenis-prevent-horizontal */
   let lenis = null;
   if (!still && window.Lenis) lenis = window.gcmLenis = new Lenis({ autoRaf: true, anchors: { offset: -84 } });
-  const lock = on => { if (lenis) on ? lenis.stop() : lenis.start(); document.documentElement.style.overflow = on ? 'hidden' : ''; };
+  let lockY = 0;
+  const lock = on => {
+    const b = document.body.style;
+    if (on) { if (lenis) lenis.stop(); lockY = scrollY; Object.assign(b, { position: 'fixed', top: `-${lockY}px`, left: '0', right: '0', width: '100%' }); }
+    else { Object.assign(b, { position: '', top: '', left: '', right: '', width: '' }); scrollTo(0, lockY); if (lenis) { lenis.scrollTo(lockY, { immediate: true, force: true }); lenis.start(); } }
+  };
 
   /* sticky bar, as on the homepage */
   const hdr = $('.hdr');
   const stick = () => hdr.classList.toggle('is-stuck', scrollY > 140);
   addEventListener('scroll', stick, { passive: true }); stick();
 
-  /* mobile menu */
+  /* phone menu: slides in from the right; Esc and the close button slide it out; Inventory opens its own list */
   const sheet = $('.msheet'), mnu = $('.mnu');
   if (sheet && mnu && sheet.showModal) {
-    mnu.addEventListener('click', () => { sheet.showModal(); mnu.setAttribute('aria-expanded', 'true'); lock(true); });
+    const shut = () => {
+      if (!sheet.open || sheet.classList.contains('out')) return;
+      if (still) { sheet.close(); return; }
+      sheet.classList.add('out');
+      const end = () => { clearTimeout(t); sheet.classList.remove('out'); sheet.close(); }, t = setTimeout(end, 600);
+      sheet.addEventListener('animationend', end, { once: true });
+    };
+    mnu.addEventListener('click', () => { lock(true); sheet.showModal(); mnu.setAttribute('aria-expanded', 'true'); });
+    sheet.addEventListener('cancel', e => { e.preventDefault(); shut(); });
     sheet.addEventListener('close', () => { mnu.setAttribute('aria-expanded', 'false'); lock(false); });
-    $$('[data-close]', sheet).forEach(b => b.addEventListener('click', () => sheet.close()));
+    $$('[data-close]', sheet).forEach(b => b.addEventListener('click', shut));
     $$('a', sheet).forEach(a => a.addEventListener('click', () => sheet.close()));
+    $$('.ms-x', sheet).forEach(b => b.addEventListener('click', () => {
+      const sub = document.getElementById(b.getAttribute('aria-controls')), on = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', on); sub.hidden = !on;
+    }));
   }
+  /* touch screens with the desktop bar: the first tap on Inventory opens the dropdown, the second follows the link */
+  $$('.has-dd > a').forEach(a => a.addEventListener('click', e => {
+    const li = a.parentElement;
+    if (matchMedia('(hover: none)').matches && !li.classList.contains('open')) { e.preventDefault(); li.classList.add('open'); }
+  }));
+  document.addEventListener('click', e => { if (!e.target.closest('.has-dd')) $$('.has-dd.open').forEach(li => li.classList.remove('open')); });
 
   /* saved cars: kept in this browser, counted in the top bar */
   const KEY = 'gcm-saved';
